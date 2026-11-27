@@ -1720,33 +1720,85 @@
           : (r.target_tgl ? `Target ${escapeHtml(r.target_tgl)}` : 'Belum ada target');
 
         return `
-          <div class="bg-white rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2.5">
+          <div class="bg-white rounded-3xl p-4 shadow-sm flex items-center justify-between gap-3">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(r.no_polisi)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${badgeStyle}">${escapeHtml(r.status_text)}</span>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-extrabold text-slate-900">${escapeHtml(r.no_polisi)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeStyle}">${escapeHtml(r.status_text)}</span>
               </div>
-              <p class="text-[11px] font-semibold text-slate-600 truncate mt-0.5">${escapeHtml(r.nama_kendaraan)}</p>
-              <p class="text-[10px] text-slate-400 mt-0.5">
+              <p class="text-xs font-semibold text-slate-600 truncate mt-0.5">${escapeHtml(r.nama_kendaraan)}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">
                 Odo: <b class="text-slate-700">${Number(r.odometer_saat_ini).toLocaleString('id-ID')} KM</b> • ${sisaInfo}
               </p>
             </div>
+
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openQuickOdoModal('${r.id_kendaraan}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold transition" title="Update KM">
+              <button onclick="openQuickOdoModal('${r.id_kendaraan}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold transition" title="Update Kilometer">
                 +KM
               </button>
-              <button onclick="openMessageModal('${r.id_kendaraan}')" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-brand-orange text-[10px] font-bold transition" title="Kirim Pesan Pengingat">
+              <button onclick="openMessageModal('${r.id_kendaraan}')" class="w-8 h-8 rounded-xl bg-orange-50 hover:bg-orange-100 text-brand-orange flex items-center justify-center text-xs transition" title="Kirim Pesan Pengingat">
                 💬
               </button>
-              <svg class="w-9 h-9" viewBox="0 0 38 38">
-                <circle cx="19" cy="19" r="${radius}" fill="none" stroke="#F1F5F9" stroke-width="4" />
-                <circle cx="19" cy="19" r="${radius}" fill="none" stroke="${ringColor}" stroke-width="4"
-                  stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"
-                  transform="rotate(-90 19 19)" />
+              <svg class="w-9 h-9 -rotate-90" viewBox="0 0 38 38">
+                <circle cx="19" cy="19" r="${radius}" fill="none" stroke="#F1F5F9" stroke-width="3.5"></circle>
+                <circle cx="19" cy="19" r="${radius}" fill="none" stroke="${ringColor}" stroke-width="3.5"
+                  stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"></circle>
               </svg>
             </div>
           </div>
         `;
+      }).join('');
+    }
+
+    function renderGarageList() {
+      const box = document.getElementById('garageList');
+      const list = APP_DATA.kendaraan || [];
+
+      if (list.length === 0) {
+        box.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 text-center space-y-2.5 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500">Garasi kendaraan Anda masih kosong.</p>
+            <button onclick="openKendaraanModal()" class="px-4 py-2 rounded-full bg-indigo-600 text-white text-xs font-bold shadow-md">
+              + Daftarkan Kendaraan
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = list.map(k => {
+        const safeJenis = (k.jenis === 'Mobil' || k.jenis === 'Motor') ? k.jenis : 'Motor';
+        const safeTahun = (Number(k.tahun) >= 1980 && Number(k.tahun) <= 2035) ? Number(k.tahun) : '-';
+        const rawOdo = Number(k.odometer_saat_ini);
+        const safeOdo = (!isNaN(rawOdo) && rawOdo >= 0 && rawOdo <= 100000000) ? rawOdo : 0;
+
+        return `
+        <div class="bg-white rounded-3xl p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">${escapeHtml(safeJenis)} • ${safeTahun}</span>
+              <h3 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(k.no_polisi)}</h3>
+              <p class="text-xs font-semibold text-slate-600">${escapeHtml(k.nama_kendaraan)}</p>
+              ${k.catatan ? `<p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(k.catatan)}</p>` : ''}
+            </div>
+            <div class="text-right">
+              <span class="block text-[10px] text-slate-400 font-semibold">Odometer</span>
+              <span class="text-sm font-extrabold text-brand-orange">${safeOdo.toLocaleString('id-ID')} KM</span>
+            </div>
+          </div>
+          <div class="pt-2.5 border-t border-slate-100 flex items-center gap-2">
+            <button onclick="openQuickOdoModal('${k.id_kendaraan}')" class="flex-1 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
+              📍 Update KM
+            </button>
+            <button onclick="openEditKendaraanModal('${k.id_kendaraan}')" class="flex-1 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition">
+              ✏️ Edit
+            </button>
+            <button onclick="confirmDeleteKendaraan('${k.id_kendaraan}', '${escapeHtml(k.no_polisi)}')" class="py-1.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold transition" title="Hapus Unit">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `;
       }).join('');
     }
 
@@ -1898,13 +1950,18 @@
     function openEditKendaraanModal(id) {
       const k = (APP_DATA.kendaraan || []).find(item => item.id_kendaraan === id);
       if (!k) return;
+      const safeJenis = (k.jenis === 'Mobil' || k.jenis === 'Motor') ? k.jenis : 'Motor';
+      const safeTahun = (Number(k.tahun) >= 1980 && Number(k.tahun) <= 2035) ? Number(k.tahun) : '';
+      const rawOdo = Number(k.odometer_saat_ini);
+      const safeOdo = (!isNaN(rawOdo) && rawOdo >= 0 && rawOdo <= 100000000) ? rawOdo : 0;
+
       document.getElementById('modalKendaraanTitle').textContent = 'Edit Data Kendaraan';
       document.getElementById('modal_k_id').value = k.id_kendaraan;
       document.getElementById('modal_k_nopol').value = k.no_polisi;
       document.getElementById('modal_k_nama').value = k.nama_kendaraan;
-      document.getElementById('modal_k_jenis').value = k.jenis || 'Motor';
-      document.getElementById('modal_k_tahun').value = k.tahun || '';
-      document.getElementById('modal_k_odo').value = k.odometer_saat_ini;
+      document.getElementById('modal_k_jenis').value = safeJenis;
+      document.getElementById('modal_k_tahun').value = safeTahun;
+      document.getElementById('modal_k_odo').value = safeOdo;
       document.getElementById('modal_k_catatan').value = k.catatan || '';
       openModal('modalKendaraan');
     }
