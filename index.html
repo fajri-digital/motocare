@@ -119,7 +119,7 @@
           </g>
         </svg>
 
-        <p class="text-xs text-slate-500 mt-2">Catat riwayat servis & pantau jadwal perawatan kendaraan Anda</p>
+        <p class="text-xs text-slate-500 mt-2">Catat riwayat servis &amp; pantau jadwal perawatan kendaraan Anda</p>
       </div>
 
       <!-- Switcher Tab Masuk / Daftar Baru -->
@@ -133,10 +133,10 @@
       </div>
 
       <!-- FORM A: LOGIN PENGGUNA -->
-      <form id="formLogin" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+      <form id="formLogin" autocomplete="off" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
         <div>
           <label for="login_identifier" class="block text-xs font-bold text-slate-700 mb-1">Username atau Email</label>
-          <input type="text" id="login_identifier" autocomplete="username" required placeholder="Masukkan username atau email..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <input type="text" id="login_identifier" name="motocare_user_login" value="" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" required placeholder="Masukkan username atau email..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
         </div>
 
         <div>
@@ -147,7 +147,7 @@
             </button>
           </div>
           <div class="relative">
-            <input type="password" id="login_password" autocomplete="current-password" required placeholder="Masukkan kata sandi..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 pr-11 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="password" id="login_password" name="motocare_pass_login" value="" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" required placeholder="Masukkan kata sandi..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 pr-11 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <button type="button" onclick="togglePasswordField('login_password')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1.5 py-1" title="Tampilkan/Sembunyikan Sandi">
               👁️
             </button>
@@ -165,7 +165,7 @@
       </form>
 
       <!-- FORM B: PENDAFTARAN PENGGUNA BARU (SIGN UP) -->
-      <form id="formRegister" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3">
+      <form id="formRegister" autocomplete="off" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3">
         <div>
           <label for="reg_nama" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Lengkap *</label>
           <input type="text" id="reg_nama" required placeholder="Contoh: Budi Santoso" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -179,7 +179,7 @@
         <div>
           <label for="reg_email" class="block text-[11px] font-bold text-slate-700 mb-1">Email Aktif *</label>
           <input type="email" id="reg_email" required placeholder="budi@email.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-          <span class="block text-[10px] text-slate-400 mt-0.5">Digunakan untuk pengingat servis & reset sandi</span>
+          <span class="block text-[10px] text-slate-400 mt-0.5">Digunakan untuk pengingat servis &amp; reset sandi</span>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
@@ -194,7 +194,7 @@
         </div>
 
         <button type="submit" id="btnRegisterSubmit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-lg shadow-indigo-600/30 active:scale-98 transition">
-          Daftar & Mulai Gunakan
+          Daftar &amp; Mulai Gunakan
         </button>
 
         <p class="text-center text-[11px] text-slate-500 pt-1">
@@ -314,16 +314,16 @@
         </span>
       </div>
 
-      <!-- Tombol Profil Pengguna & Tambah Unit -->
+      <!-- Tombol Menu Pengaturan & Tambah Unit -->
       <div class="flex items-center space-x-2">
         <button id="headerUpgradePill" onclick="openSubscriptionModal(false)" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] font-extrabold shadow-md transition active:scale-95" title="Upgrade ke Paket Pro Personal">
           <span>⭐</span> Pro
         </button>
 
-        <button onclick="openAccountModal()" class="flex items-center space-x-1.5 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-3 py-1.5 rounded-full text-left transition active:scale-95" title="Profil Akun & Pengaturan">
-          <span class="text-xs">👤</span>
+        <button onclick="openAccountModal()" class="flex items-center space-x-1.5 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-3 py-1.5 rounded-full text-left transition active:scale-95" title="Buka Menu Pengaturan">
+          <span class="text-xs">⚙️</span>
           <div>
-            <span id="headerUserName" class="block text-[11px] font-bold text-white leading-none">Pengguna</span>
+            <span class="block text-[11px] font-bold text-white leading-none">Pengaturan</span>
             <span id="headerUserHandle" class="block text-[9px] font-semibold text-orange-200 mt-0.5">@user</span>
           </div>
         </button>
@@ -359,7 +359,7 @@
           </div>
           <div>
             <h2 class="font-bold text-slate-900 text-sm leading-snug">Input Servis</h2>
-            <p class="text-[11px] text-slate-400 mt-0.5">Ganti oli & perawatan</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Ganti oli &amp; perawatan</p>
           </div>
         </div>
       </div>
@@ -660,6 +660,14 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: MENU PENGATURAN (TERSEMBUNYI SECARA DEFAULT) ==================== -->
+  <div id="modalAccount" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 fade-in">
+    <div class="bg-white w-full max-w-sm rounded-[28px] p-5 shadow-2xl relative space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-sm font-bold text-slate-800">⚙️ Pengaturan</h3>
+        <button onclick="closeModal('modalAccount')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">✕</button>
+      </div>
+
       <div class="bg-indigo-50/80 rounded-2xl p-3.5 space-y-2">
         <div class="flex items-center justify-between">
           <div>
@@ -726,7 +734,7 @@
           <input type="text" id="modal_k_nopol" placeholder="B 1234 ABC" required class="w-full uppercase bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Merk & Model *</label>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Merk &amp; Model *</label>
           <input type="text" id="modal_k_nama" placeholder="Honda Vario 160 ABS" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
         </div>
         <div class="grid grid-cols-2 gap-2.5">
@@ -845,7 +853,6 @@
   <!-- ==================== MODAL: PAYWALL & UPGRADE PAKET PRO PERSONAL ==================== -->
   <div id="modalSubscription" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden items-center justify-center p-4 fade-in">
     <div class="bg-white w-full max-w-sm rounded-[30px] p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto space-y-4">
-      <!-- Header Modal -->
       <div class="flex items-start justify-between gap-2">
         <div>
           <span id="subBadgeTag" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700">
@@ -856,12 +863,10 @@
         <button id="btnCloseSubModal" onclick="closeModal('modalSubscription')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200 shrink-0">✕</button>
       </div>
 
-      <!-- Pesan Status Langganan -->
       <div id="subAlertBanner" class="bg-orange-50 border border-orange-200 rounded-2xl p-3 text-xs text-orange-950 leading-relaxed">
         Masa berlaku Mode Trial Gratis (3 Bulan) Anda telah habis. Silakan pilih <b>Paket Pro Personal</b> di bawah ini untuk melanjutkan penggunaan aplikasi.
       </div>
 
-      <!-- Pilihan Paket Pro Personal -->
       <div class="space-y-2.5">
         <p class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Pilih Paket Pro Personal:</p>
 
@@ -901,23 +906,20 @@
         </label>
       </div>
 
-      <!-- Keuntungan Paket Pro Personal -->
       <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-3 space-y-1.5">
         <p class="text-[11px] font-extrabold text-indigo-950">✨ Keuntungan Paket Pro Personal:</p>
         <ul class="text-[11px] text-indigo-900 space-y-1">
-          <li class="flex items-center gap-1.5"><span>✅</span> <b>Kendaraan Tak Terbatas</b> (Unlimited Unit Motor & Mobil)</li>
+          <li class="flex items-center gap-1.5"><span>✅</span> <b>Kendaraan Tak Terbatas</b> (Unlimited Unit Motor &amp; Mobil)</li>
           <li class="flex items-center gap-1.5"><span>✅</span> <b>Notifikasi Pengingat Email Harian</b> Otomatis</li>
-          <li class="flex items-center gap-1.5"><span>✅</span> Riwayat Servis & Pengingat WhatsApp Lengkap</li>
+          <li class="flex items-center gap-1.5"><span>✅</span> Riwayat Servis &amp; Pengingat WhatsApp Lengkap</li>
         </ul>
       </div>
 
-      <!-- Info Pembayaran dari Sheet Pengaturan -->
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-[11px] text-slate-700">
         <span class="block font-extrabold text-slate-900 mb-0.5">💳 Instruksi Pembayaran:</span>
         <span id="subPaymentInstruction">Hubungi WhatsApp 087724444591 atau bayar langsung melalui Lynk.id: https://lynk.id/supri_11</span>
       </div>
 
-      <!-- Tombol Aksi Pembayaran & Verifikasi -->
       <div class="space-y-2 pt-1">
         <a id="btnPayLynkId" href="https://lynk.id/supri_11" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-2xl bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-extrabold shadow-lg shadow-orange-500/30 flex items-center justify-center gap-2 active:scale-98 transition">
           <span>🛒</span> Bayar via Lynk.id (supri_11)
@@ -950,16 +952,11 @@
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT LOGIC (FETCH API BRIDGE + LOCAL SANDBOX) ==================== -->
+  <!-- ==================== JAVASCRIPT LOGIC (FETCH API BRIDGE + NATIVE GAS) ==================== -->
   <script>
-    /* ========================================================================
-       KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT
-       Ganti URL di bawah ini dengan Web App URL dari Deploy Apps Script Anda!
-       ======================================================================== */
     const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOY_ANDA/exec";
     const GAS_URL_OVERRIDE_KEY = "MOTOCARE_GAS_API_URL";
     const SESSION_STORAGE_KEY = "MOTOCARE_USER_SESSION";
-    const DEMO_STORAGE_KEY = "MOTOCARE_LOCAL_DEMO_DB";
 
     let CURRENT_SESSION = {
       token: null,
@@ -985,7 +982,6 @@
     let selectedServiceTags = [];
     let confirmCallback = null;
     let activeMessageTargetId = null;
-    let IS_LOCAL_DEMO = false;
 
     const IS_NATIVE_GAS = typeof google !== 'undefined' && google.script && typeof google.script.run !== 'undefined';
 
@@ -1003,19 +999,14 @@
       return url.startsWith('https://script.google.com/macros/s/') && !url.includes('GANTI_DENGAN_ID');
     }
 
-    /**
-     * Jembatan Komunikasi Terpadu ke Google Spreadsheet / Local Preview Sandbox
-     */
     async function callApi(action, params = {}) {
-      if (IS_LOCAL_DEMO) {
-        return handleLocalDemoApi(action, params);
-      }
-
       if (IS_NATIVE_GAS) {
-        return new Promise((resolve, reject) => {
+        return new Promise(function(resolve, reject) {
           const runner = google.script.run
             .withSuccessHandler(resolve)
-            .withFailureHandler(err => reject(new Error(err.message || 'Server error')));
+            .withFailureHandler(function(err) {
+              reject(new Error((err && err.message) || 'Terjadi kesalahan pada server Apps Script'));
+            });
 
           switch (action) {
             case 'verifySession': runner.verifySession(params.token); break;
@@ -1040,7 +1031,7 @@
       }
 
       if (!isGasUrlConfigured()) {
-        throw new Error('URL Google Apps Script belum dipasang. Klik "Atur URL GAS" atau gunakan "Coba Mode Preview".');
+        throw new Error('URL Web App Google Apps Script belum diatur. Klik "⚙️ URL API" di bawah form login.');
       }
 
       const response = await fetch(getActiveGasUrl(), {
@@ -1052,261 +1043,20 @@
         body: JSON.stringify(Object.assign({ action: action }, params))
       });
 
+      const rawText = await response.text();
       if (!response.ok) {
         throw new Error('Gagal terhubung ke server Apps Script (HTTP ' + response.status + ')');
       }
-
-      return await response.json();
-    }
-
-    /* ========================================================================
-       LOCAL PREVIEW SANDBOX (UNTUK UJI COBA LANGSUNG DI PREVIEW TANPA GAS URL)
-       ======================================================================== */
-    function activateLocalDemoMode() {
-      IS_LOCAL_DEMO = true;
-      const demoUser = {
-        id_user: 'USR-DEMO01',
-        username: 'pengguna_demo',
-        nama_lengkap: 'Budi Santoso (Preview)',
-        email: 'budi.demo@motocare.id'
-      };
-      CURRENT_SESSION = { token: 'DEMO-TOKEN-01', user: demoUser };
-      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
-        token: CURRENT_SESSION.token,
-        user: demoUser,
-        isDemo: true
-      }));
-      showToast('Mode Preview Interaktif Aktif (Data tersimpan di browser lokal)');
-      enterAuthenticatedApp();
-    }
-
-    function getLocalDemoDb() {
-      const raw = localStorage.getItem(DEMO_STORAGE_KEY);
-      if (raw) {
-        try { return JSON.parse(raw); } catch (e) {}
+      if (rawText.trim().startsWith('<')) {
+        throw new Error('Server mengembalikan halaman HTML, bukan JSON. Pastikan Web App GAS di-deploy dengan akses "Anyone" (Siapa saja).');
       }
-      const today = new Date();
-      const nextDate = new Date();
-      nextDate.setDate(today.getDate() + 4);
-      const pastDate = new Date();
-      pastDate.setDate(today.getDate() - 50);
-
-      const initialDb = {
-        kendaraan: [
-          {
-            id_kendaraan: 'KD-DEMO01',
-            id_user: 'USR-DEMO01',
-            no_polisi: 'B 4512 TKR',
-            nama_kendaraan: 'Honda Vario 160 ABS',
-            jenis: 'Motor',
-            tahun: 2023,
-            odometer_saat_ini: 12450,
-            catatan: 'Unit harian kerja'
-          },
-          {
-            id_kendaraan: 'KD-DEMO02',
-            id_user: 'USR-DEMO01',
-            no_polisi: 'T 1890 KRW',
-            nama_kendaraan: 'Toyota Avanza 1.5 G',
-            jenis: 'Mobil',
-            tahun: 2022,
-            odometer_saat_ini: 34100,
-            catatan: 'Mobil keluarga'
-          }
-        ],
-        logs: [
-          {
-            id_servis: 'SRV-DEMO01',
-            id_user: 'USR-DEMO01',
-            id_kendaraan: 'KD-DEMO01',
-            no_polisi: 'B 4512 TKR',
-            tanggal_servis: pastDate.toISOString().split('T')[0],
-            odometer_servis: 10000,
-            kategori_servis: 'Oli Mesin, Oli Gardan, Servis CVT',
-            rincian_servis: 'Oli SPX2 + Filter Udara',
-            bengkel: 'AHASS Karawang',
-            biaya: 165000,
-            target_km_next: 12500,
-            target_tgl_next: nextDate.toISOString().split('T')[0]
-          }
-        ]
-      };
-      localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(initialDb));
-      return initialDb;
-    }
-
-    function saveLocalDemoDb(db) {
-      localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(db));
-    }
-
-    function handleLocalDemoApi(action, params) {
-      const db = getLocalDemoDb();
-      const user = CURRENT_SESSION.user || {
-        id_user: 'USR-DEMO01',
-        username: 'pengguna_demo',
-        nama_lengkap: 'Budi Santoso (Preview)',
-        email: 'budi.demo@motocare.id'
-      };
-
-      if (action === 'verifySession') {
-        return { success: true, user: user, subscription: user.subscription };
-      }
-      if (action === 'loginUser' || action === 'registerUser') {
-        const exp = new Date(Date.now() + 90 * 86400000).toISOString().split('T')[0];
-        const sub = {
-          status: 'AKTIF',
-          paket: 'TRIAL',
-          expired_at: exp,
-          days_left: 90,
-          max_vehicles: 1,
-          is_blocked: false,
-          pricing: {
-            whatsapp_admin: '6287724444591',
-            lynk_id_url: 'https://lynk.id/supri_11',
-            info_pembayaran: 'Hubungi WhatsApp 087724444591 atau bayar langsung melalui Lynk.id: https://lynk.id/supri_11',
-            harga_pro_3bulan: 10000,
-            harga_pro_tahunan: 50000
-          }
-        };
-        const u = {
-          id_user: 'USR-DEMO01',
-          username: (params.identifier || (params.payload && params.payload.username) || 'pengguna_demo').toLowerCase(),
-          nama_lengkap: (params.payload && params.payload.nama_lengkap) || 'Pengguna Preview',
-          email: (params.payload && params.payload.email) || 'preview@motocare.id',
-          subscription: sub
-        };
-        return { success: true, token: 'DEMO-TOKEN-01', user: u, subscription: sub };
-      }
-      if (action === 'logoutUser') {
-        return { success: true };
-      }
-      if (action === 'updateOwnProfile') {
-        const updated = Object.assign({}, user, {
-          nama_lengkap: params.payload.nama_lengkap,
-          email: params.payload.email
-        });
-        return { success: true, user: updated, message: 'Profil preview diperbarui.' };
-      }
-      if (action === 'changeOwnPassword') {
-        return { success: true, message: 'Kata sandi preview diperbarui.' };
-      }
-      if (action === 'getAppData') {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const reminders = db.kendaraan.map(k => {
-          const unitLogs = db.logs.filter(l => l.id_kendaraan === k.id_kendaraan);
-          const last = unitLogs[0] || null;
-          let status = 'NEW', statusText = 'Belum Ada Servis', sisaKm = null, sisaHari = null, targetKm = 0, targetTgl = '';
-          if (last) {
-            targetKm = Number(last.target_km_next) || 0;
-            targetTgl = last.target_tgl_next || '';
-            if (targetKm > 0) sisaKm = targetKm - Number(k.odometer_saat_ini);
-            if (targetTgl) {
-              const nd = new Date(targetTgl); nd.setHours(0, 0, 0, 0);
-              sisaHari = Math.ceil((nd - today) / 86400000);
-            }
-            if ((sisaKm !== null && sisaKm <= 0) || (sisaHari !== null && sisaHari <= 0)) {
-              status = 'OVERDUE'; statusText = 'Jatuh Tempo (Perlu Servis)';
-            } else if ((sisaKm !== null && sisaKm <= 200) || (sisaHari !== null && sisaHari <= 7)) {
-              status = 'WARNING'; statusText = 'Segera Servis';
-            } else {
-              status = 'HEALTHY'; statusText = 'Kondisi Aman';
-            }
-          }
-          return {
-            id_kendaraan: k.id_kendaraan,
-            no_polisi: k.no_polisi,
-            nama_kendaraan: k.nama_kendaraan,
-            jenis: k.jenis,
-            odometer_saat_ini: k.odometer_saat_ini,
-            target_km: targetKm,
-            target_tgl: targetTgl,
-            sisa_km: sisaKm,
-            sisa_hari: sisaHari,
-            status: status,
-            status_text: statusText
-          };
-        });
-        const totalOverdue = reminders.filter(r => r.status === 'OVERDUE').length;
-        const totalWarning = reminders.filter(r => r.status === 'WARNING').length;
-        const biayaBulanIni = db.logs.reduce((acc, l) => acc + (Number(l.biaya) || 0), 0);
-        return {
-          success: true,
-          data: {
-            owner: user,
-            kendaraan: db.kendaraan,
-            logs: db.logs,
-            reminders: reminders,
-            summary: {
-              totalKendaraan: db.kendaraan.length,
-              totalOverdue: totalOverdue,
-              totalWarning: totalWarning,
-              biayaBulanIni: biayaBulanIni
-            }
-          }
-        };
-      }
-      if (action === 'saveKendaraan') {
-        const p = params.payload;
-        if (p.id_kendaraan) {
-          const idx = db.kendaraan.findIndex(x => x.id_kendaraan === p.id_kendaraan);
-          if (idx > -1) Object.assign(db.kendaraan[idx], p);
-        } else {
-          if (db.kendaraan.length >= 1) {
-            return {
-              success: false,
-              limitReached: true,
-              error: 'Batas Mode Trial maksimal 1 kendaraan. Upgrade ke Paket Pro Personal untuk kendaraan tak terbatas!'
-            };
-          }
-          db.kendaraan.push(Object.assign({ id_kendaraan: 'KD-' + Date.now().toString().slice(-4), id_user: user.id_user }, p));
-        }
-        saveLocalDemoDb(db);
-        return { success: true, message: 'Data kendaraan disimpan (Preview).' };
-      }
-      if (action === 'updateOdometer') {
-        const k = db.kendaraan.find(x => x.id_kendaraan === params.idKendaraan);
-        if (k) k.odometer_saat_ini = Number(params.newOdo);
-        saveLocalDemoDb(db);
-        return { success: true, message: 'Odometer diperbarui (Preview).' };
-      }
-      if (action === 'deleteKendaraan') {
-        db.kendaraan = db.kendaraan.filter(x => x.id_kendaraan !== params.idKendaraan);
-        db.logs = db.logs.filter(x => x.id_kendaraan !== params.idKendaraan);
-        saveLocalDemoDb(db);
-        return { success: true, message: 'Kendaraan dihapus (Preview).' };
-      }
-      if (action === 'saveLogServis') {
-        const p = params.payload;
-        const k = db.kendaraan.find(x => x.id_kendaraan === p.id_kendaraan);
-        if (k && Number(p.odometer_servis) > Number(k.odometer_saat_ini)) {
-          k.odometer_saat_ini = Number(p.odometer_servis);
-        }
-        db.logs.unshift(Object.assign({
-          id_servis: 'SRV-' + Date.now().toString().slice(-4),
-          id_user: user.id_user,
-          no_polisi: k ? k.no_polisi : '-'
-        }, p));
-        saveLocalDemoDb(db);
-        return { success: true, message: 'Catatan servis disimpan (Preview).' };
-      }
-      if (action === 'deleteLogServis') {
-        db.logs = db.logs.filter(x => x.id_servis !== params.idServis);
-        saveLocalDemoDb(db);
-        return { success: true, message: 'Riwayat servis dihapus (Preview).' };
-      }
-      if (action === 'generateReminderMessage') {
-        const k = db.kendaraan.find(x => x.id_kendaraan === params.idKendaraan);
-        const msg = `🔔 *PENGINGAT SERVIS KENDARAAN*\n🛵 Unit: ${k ? k.nama_kendaraan : '-'}\n🔢 No. Polisi: ${k ? k.no_polisi : '-'}\n📈 Odometer: ${k ? Number(k.odometer_saat_ini).toLocaleString('id-ID') : 0} KM\n\n_MotoCare - Record Kendaraan Bermotor_`;
-        return { success: true, data: { messageText: msg } };
-      }
-      if (action === 'sendReminderEmail') {
-        return { success: true, message: 'Simulasi email pengingat terkirim (Mode Preview).' };
-      }
-      return { success: false, error: 'Fitur ini memerlukan koneksi Google Apps Script.' };
+      return JSON.parse(rawText);
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+      clearAuthInputs();
+      setTimeout(clearAuthInputs, 150);
+
       const now = new Date();
       document.getElementById('srv_tanggal').value = now.toISOString().split('T')[0];
 
@@ -1325,29 +1075,35 @@
       restoreSessionOrShowAuth();
     });
 
-    // ==================== PENGATURAN URL API ====================
-    function openApiConfigModal() {
-      document.getElementById('cfg_gas_url').value = isGasUrlConfigured() && !IS_NATIVE_GAS ? getActiveGasUrl() : '';
-      openModal('modalApiConfig');
-    }
+    function clearAuthInputs() {
+      const loginForm = document.getElementById('formLogin');
+      const regForm = document.getElementById('formRegister');
+      if (loginForm) loginForm.reset();
+      if (regForm) regForm.reset();
 
-    function saveGasUrlConfig() {
-      const val = document.getElementById('cfg_gas_url').value.trim();
-      if (!val.startsWith('https://script.google.com/macros/s/')) {
-        showToast('URL tidak valid. Harus diawali https://script.google.com/macros/s/', 'error');
-        return;
-      }
-      IS_LOCAL_DEMO = false;
-      localStorage.setItem(GAS_URL_OVERRIDE_KEY, val);
-      closeModal('modalApiConfig');
-      showToast('URL Web App Spreadsheet berhasil disimpan!');
-      if (CURRENT_SESSION.token) {
-        loadAllData();
-      }
+      const ids = [
+        'login_identifier',
+        'login_password',
+        'reg_nama',
+        'reg_username',
+        'reg_email',
+        'reg_password',
+        'reg_password_confirm'
+      ];
+      ids.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = '';
+          if (id === 'login_password' || id === 'reg_password' || id === 'reg_password_confirm') {
+            el.type = 'password';
+          }
+        }
+      });
     }
 
     // ==================== 1. AUTH SCREEN (LOGIN & DAFTAR BARU) ====================
     function switchAuthMode(mode) {
+      clearAuthInputs();
       const formLogin = document.getElementById('formLogin');
       const formReg = document.getElementById('formRegister');
       const btnLogin = document.getElementById('tabBtnLogin');
@@ -1356,30 +1112,57 @@
       if (mode === 'register') {
         formLogin.classList.add('hidden');
         formReg.classList.remove('hidden');
-
-        btnReg.classList.add('bg-white', 'text-indigo-700', 'shadow-sm', 'font-extrabold');
-        btnReg.classList.remove('text-slate-500', 'font-bold');
-
-        btnLogin.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm', 'font-extrabold');
-        btnLogin.classList.add('text-slate-500', 'font-bold');
+        btnReg.className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-700 shadow-sm transition';
+        btnLogin.className = 'py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-800 transition';
       } else {
         formReg.classList.add('hidden');
         formLogin.classList.remove('hidden');
-
-        btnLogin.classList.add('bg-white', 'text-indigo-700', 'shadow-sm', 'font-extrabold');
-        btnLogin.classList.remove('text-slate-500', 'font-bold');
-
-        btnReg.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm', 'font-extrabold');
-        btnReg.classList.add('text-slate-500', 'font-bold');
+        btnLogin.className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-700 shadow-sm transition';
+        btnReg.className = 'py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-800 transition';
       }
     }
 
     function togglePasswordField(inputId) {
       const el = document.getElementById(inputId);
-      if (el) el.type = el.type === 'password' ? 'text' : 'password';
+      if (!el) return;
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    async function restoreSessionOrShowAuth() {
+      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (!raw) {
+        showAuthScreen();
+        return;
+      }
+      try {
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.token) {
+          showAuthScreen();
+          return;
+        }
+        setLoading(true);
+        const res = await callApi('verifySession', { token: saved.token });
+        setLoading(false);
+        if (res && res.success && res.user) {
+          CURRENT_SESSION = {
+            token: saved.token,
+            user: res.user,
+            subscription: res.subscription || res.user.subscription
+          };
+          enterAuthenticatedApp();
+        } else {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          showAuthScreen();
+        }
+      } catch (e) {
+        setLoading(false);
+        showAuthScreen();
+      }
     }
 
     function showAuthScreen() {
+      clearAuthInputs();
+      closeModal('modalAccount');
       const authEl = document.getElementById('authScreen');
       const shellEl = document.getElementById('appShell');
       shellEl.classList.add('hidden');
@@ -1389,14 +1172,6 @@
     }
 
     function enterAuthenticatedApp() {
-      APP_DATA = {
-        kendaraan: [],
-        logs: [],
-        reminders: [],
-        summary: { totalKendaraan: 0, totalOverdue: 0, totalWarning: 0, biayaBulanIni: 0 }
-      };
-      renderApp();
-
       const authEl = document.getElementById('authScreen');
       const shellEl = document.getElementById('appShell');
       authEl.classList.add('hidden');
@@ -1404,238 +1179,52 @@
       shellEl.classList.remove('hidden');
       shellEl.classList.add('flex');
 
+      closeModal('modalAccount');
       updateUserHeaderUI();
+      refreshData();
+    }
 
-      // Cek apakah masa Trial 3 bulan sudah habis atau status NONAKTIF
-      const sub = CURRENT_SESSION.subscription || (CURRENT_SESSION.user && CURRENT_SESSION.user.subscription);
-      if (sub && sub.is_blocked) {
-        openSubscriptionModal(true);
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('login_identifier').value.trim();
+      const password = document.getElementById('login_password').value;
+
+      if (!identifier || !password) {
+        showToast('Masukkan username/email dan kata sandi.', 'error');
         return;
       }
 
-      switchTab('dashboard');
-      loadAllData();
-    }
-
-    function updateUserHeaderUI() {
-      if (!CURRENT_SESSION.user) return;
-      const u = CURRENT_SESSION.user;
-      const sub = CURRENT_SESSION.subscription || u.subscription;
-
-      document.getElementById('headerUserName').textContent = u.nama_lengkap || u.username;
-      document.getElementById('headerUserHandle').textContent = '@' + u.username;
-      document.getElementById('profileFullName').textContent = u.nama_lengkap || '-';
-      document.getElementById('profileUsername').textContent = '@' + u.username + ' • ' + (u.email || '-');
-      document.getElementById('prof_nama').value = u.nama_lengkap || '';
-      document.getElementById('prof_email').value = u.email || '';
-
-      const planBadge = document.getElementById('profilePlanBadge');
-      const expiryLbl = document.getElementById('profileExpiryLabel');
-      const upgradePill = document.getElementById('headerUpgradePill');
-
-      if (sub) {
-        const isPro = sub.paket === 'PRO';
-        if (planBadge) {
-          planBadge.textContent = isPro ? 'PRO PERSONAL' : ('TRIAL • ' + sub.days_left + ' HARI');
-          planBadge.className = isPro
-            ? 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white'
-            : 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500 text-white';
-        }
-        if (expiryLbl) {
-          expiryLbl.textContent = (isPro ? 'Aktif s.d. ' : 'Trial s.d. ') + (sub.expired_at || '-') + (isPro ? ' (Unlimited)' : ' (Maks. 1 Unit)');
-        }
-        if (upgradePill) {
-          if (isPro) {
-            upgradePill.classList.add('hidden');
-          } else {
-            upgradePill.classList.remove('hidden');
-          }
-        }
-      }
-    }
-
-    // ==================== MANAJEMEN POP-UP PAYWALL & UPGRADE PRO ====================
-    function openSubscriptionModal(lockedMode = false) {
-      IS_PAYWALL_LOCKED = Boolean(lockedMode);
-      const sub = CURRENT_SESSION.subscription || (CURRENT_SESSION.user && CURRENT_SESSION.user.subscription) || {};
-      const pricing = sub.pricing || {};
-
-      const price3M = Number(pricing.harga_pro_3bulan) || 10000;
-      const price1Y = Number(pricing.harga_pro_tahunan) || 50000;
-
-      document.getElementById('labelPrice3M').textContent = 'Rp ' + price3M.toLocaleString('id-ID');
-      document.getElementById('labelPrice1Y').textContent = 'Rp ' + price1Y.toLocaleString('id-ID');
-      document.getElementById('subPaymentInstruction').textContent =
-        pricing.info_pembayaran || 'Hubungi WhatsApp 087724444591 atau bayar langsung melalui Lynk.id: https://lynk.id/supri_11';
-
-      const lynkBtn = document.getElementById('btnPayLynkId');
-      if (lynkBtn) {
-        lynkBtn.href = pricing.lynk_id_url || 'https://lynk.id/supri_11';
-      }
-
-      const closeBtn = document.getElementById('btnCloseSubModal');
-      const badgeTag = document.getElementById('subBadgeTag');
-      const titleEl = document.getElementById('subModalTitle');
-      const alertBanner = document.getElementById('subAlertBanner');
-
-      if (IS_PAYWALL_LOCKED) {
-        closeBtn.classList.add('hidden');
-        badgeTag.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700';
-        badgeTag.textContent = '🔒 AKSES TERKUNCI';
-        titleEl.textContent = sub.block_reason === 'STATUS_NONAKTIF'
-          ? 'Akun Anda Dinonaktifkan'
-          : (sub.block_reason === 'PRO_EXPIRED' ? 'Masa Aktif Pro Personal Habis' : 'Masa Berlaku Mode Trial Habis');
-        alertBanner.textContent = sub.block_message || 'Masa berlaku Mode Trial Gratis (3 Bulan) telah habis. Silakan pilih Paket Pro Personal untuk melanjutkan penggunaan aplikasi.';
-      } else {
-        closeBtn.classList.remove('hidden');
-        badgeTag.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800';
-        badgeTag.textContent = '⭐ UPGRADE PRO PERSONAL';
-        titleEl.textContent = 'Buka Akses Kendaraan Tak Terbatas';
-        alertBanner.textContent = 'Anda sedang menggunakan Mode Trial Gratis (maksimal 1 kendaraan selama 3 bulan). Upgrade ke Paket Pro Personal untuk menambah kendaraan tanpa batas dan mendapatkan pengingat email harian!';
-      }
-
-      selectProPlan(SELECTED_PRO_PLAN || '3M');
-      openModal('modalSubscription');
-    }
-
-    function selectProPlan(planCode) {
-      SELECTED_PRO_PLAN = planCode === '1Y' ? '1Y' : '3M';
-      const card3M = document.getElementById('planCard3M');
-      const card1Y = document.getElementById('planCard1Y');
-      document.getElementById('radioPlan3M').checked = SELECTED_PRO_PLAN === '3M';
-      document.getElementById('radioPlan1Y').checked = SELECTED_PRO_PLAN === '1Y';
-
-      if (SELECTED_PRO_PLAN === '3M') {
-        card3M.className = 'block cursor-pointer rounded-2xl border-2 border-brand-orange bg-orange-50/40 p-3.5 transition';
-        card1Y.className = 'block cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-3.5 transition';
-      } else {
-        card1Y.className = 'block cursor-pointer rounded-2xl border-2 border-brand-orange bg-orange-50/40 p-3.5 transition';
-        card3M.className = 'block cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-3.5 transition';
-      }
-    }
-
-    function confirmPaymentViaWhatsApp() {
-      const u = CURRENT_SESSION.user || {};
-      const sub = CURRENT_SESSION.subscription || u.subscription || {};
-      const pricing = sub.pricing || {};
-      const waNumber = String(pricing.whatsapp_admin || '6287724444591').replace(/[^\d]/g, '');
-
-      const price3M = Number(pricing.harga_pro_3bulan) || 10000;
-      const price1Y = Number(pricing.harga_pro_tahunan) || 50000;
-
-      const paketLabel = SELECTED_PRO_PLAN === '1Y'
-        ? `Paket Pro Personal - 1 Tahun (Rp ${price1Y.toLocaleString('id-ID')})`
-        : `Paket Pro Personal - 3 Bulan (Rp ${price3M.toLocaleString('id-ID')})`;
-
-      const msg =
-        `Halo Admin MotoCare,\n\n` +
-        `Saya ingin mengaktifkan *${paketLabel}*:\n` +
-        `• ID Akun: *${u.id_user || '-'}*\n` +
-        `• Username: *${u.username || '-'}*\n` +
-        `• Email: *${u.email || '-'}*\n\n` +
-        `Mohon info nomor rekening/QRIS untuk pembayaran. Terima kasih!`;
-
-      window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg), '_blank');
-    }
-
-    async function checkActivationStatus() {
-      if (!CURRENT_SESSION.token) return;
-      showLoader(true);
+      setLoading(true);
       try {
-        const res = await callApi('getAppData', { token: CURRENT_SESSION.token });
-        showLoader(false);
+        const res = await callApi('loginUser', { identifier: identifier, password: password });
+        setLoading(false);
         if (res && res.success) {
-          if (res.subscription) {
-            CURRENT_SESSION.subscription = res.subscription;
-            if (CURRENT_SESSION.user) CURRENT_SESSION.user.subscription = res.subscription;
-          }
-          updateUserHeaderUI();
-
-          if (res.subscriptionBlocked || (res.subscription && res.subscription.is_blocked)) {
-            openSubscriptionModal(true);
-            showToast('Akun belum aktif / masih terkunci. Pastikan pembayaran sudah dikonfirmasi Admin.', 'error');
-          } else {
-            IS_PAYWALL_LOCKED = false;
-            closeModal('modalSubscription');
-            APP_DATA = res.data;
-            renderApp();
-            switchTab('dashboard');
-            showToast('Selamat! Akun Anda telah aktif dan siap digunakan.');
-          }
+          CURRENT_SESSION = {
+            token: res.token,
+            user: res.user,
+            subscription: res.subscription || (res.user && res.user.subscription)
+          };
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+            token: res.token,
+            user: res.user
+          }));
+          clearAuthInputs();
+          showToast('Selamat datang kembali, ' + (res.user.nama_lengkap || res.user.username) + '!');
+          enterAuthenticatedApp();
         } else {
-          showToast((res && res.error) || 'Gagal memeriksa status akun.', 'error');
+          showToast((res && res.error) || 'Login gagal. Periksa kembali akun Anda.', 'error');
         }
       } catch (err) {
-        showLoader(false);
+        setLoading(false);
         showToast(err.message, 'error');
       }
-    }
-
-    function handleLogoutFromPaywall() {
-      IS_PAYWALL_LOCKED = false;
-      closeModal('modalSubscription');
-      handleLogout();
-    }
-
-    async function restoreSessionOrShowAuth() {
-      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-      if (!raw) {
-        showAuthScreen();
-        return;
-      }
-
-      try {
-        const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.token) {
-          showAuthScreen();
-          return;
-        }
-        if (parsed.isDemo) {
-          IS_LOCAL_DEMO = true;
-          CURRENT_SESSION = { token: parsed.token, user: parsed.user };
-          enterAuthenticatedApp();
-          return;
-        }
-        if (!isGasUrlConfigured()) {
-          showAuthScreen();
-          return;
-        }
-
-        showLoader(true);
-        const res = await callApi('verifySession', { token: parsed.token });
-        showLoader(false);
-        if (res && res.success) {
-          CURRENT_SESSION = { token: parsed.token, user: res.user, subscription: res.subscription || res.user.subscription };
-          enterAuthenticatedApp();
-        } else {
-          clearSessionAndShowAuth();
-        }
-      } catch (e) {
-        showLoader(false);
-        clearSessionAndShowAuth();
-      }
-    }
-
-    function clearSessionAndShowAuth(msg) {
-      CURRENT_SESSION = { token: null, user: null };
-      IS_LOCAL_DEMO = false;
-      APP_DATA = {
-        kendaraan: [],
-        logs: [],
-        reminders: [],
-        summary: { totalKendaraan: 0, totalOverdue: 0, totalWarning: 0, biayaBulanIni: 0 }
-      };
-      localStorage.removeItem(SESSION_STORAGE_KEY);
-      renderApp();
-      showAuthScreen();
-      if (msg) showToast(msg, 'error');
     }
 
     async function handleRegisterSubmit(e) {
       e.preventDefault();
       const nama = document.getElementById('reg_nama').value.trim();
-      const username = document.getElementById('reg_username').value.trim();
-      const email = document.getElementById('reg_email').value.trim();
+      const username = document.getElementById('reg_username').value.trim().toLowerCase();
+      const email = document.getElementById('reg_email').value.trim().toLowerCase();
       const password = document.getElementById('reg_password').value;
       const confirmPass = document.getElementById('reg_password_confirm').value;
 
@@ -1644,10 +1233,7 @@
         return;
       }
 
-      const btn = document.getElementById('btnRegisterSubmit');
-      btn.disabled = true;
-      showLoader(true);
-
+      setLoading(true);
       try {
         const res = await callApi('registerUser', {
           payload: {
@@ -1657,82 +1243,155 @@
             password: password
           }
         });
-        showLoader(false);
-        btn.disabled = false;
-        if (res.success) {
-          CURRENT_SESSION = { token: res.token, user: res.user, subscription: res.subscription || res.user.subscription };
-          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+        setLoading(false);
+        if (res && res.success) {
+          CURRENT_SESSION = {
             token: res.token,
             user: res.user,
-            isDemo: IS_LOCAL_DEMO
-          }));
-          document.getElementById('formRegister').reset();
-          showToast('Pendaftaran berhasil! Akun Trial 3 Bulan aktif.');
-          enterAuthenticatedApp();
-        } else {
-          showToast(res.error || 'Pendaftaran gagal.', 'error');
-        }
-      } catch (err) {
-        showLoader(false);
-        btn.disabled = false;
-        showToast(err.message, 'error');
-      }
-    }
-
-    async function handleLoginSubmit(e) {
-      e.preventDefault();
-      const identifier = document.getElementById('login_identifier').value.trim();
-      const password = document.getElementById('login_password').value;
-
-      const btn = document.getElementById('btnLoginSubmit');
-      btn.disabled = true;
-      showLoader(true);
-
-      try {
-        const res = await callApi('loginUser', {
-          identifier: identifier,
-          password: password
-        });
-        showLoader(false);
-        btn.disabled = false;
-        if (res.success) {
-          CURRENT_SESSION = { token: res.token, user: res.user, subscription: res.subscription || res.user.subscription };
+            subscription: res.subscription || (res.user && res.user.subscription)
+          };
           localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
             token: res.token,
-            user: res.user,
-            isDemo: IS_LOCAL_DEMO
+            user: res.user
           }));
-          document.getElementById('login_password').value = '';
-          showToast('Selamat datang kembali, ' + res.user.nama_lengkap + '!');
+          clearAuthInputs();
+          showToast(res.message || 'Pendaftaran berhasil!');
           enterAuthenticatedApp();
         } else {
-          showToast(res.error || 'Login gagal.', 'error');
+          showToast((res && res.error) || 'Pendaftaran gagal.', 'error');
         }
       } catch (err) {
-        showLoader(false);
-        btn.disabled = false;
+        setLoading(false);
         showToast(err.message, 'error');
       }
     }
 
     async function handleLogout() {
       const token = CURRENT_SESSION.token;
+      CURRENT_SESSION = { token: null, user: null, subscription: null };
+      localStorage.removeItem(SESSION_STORAGE_KEY);
       closeModal('modalAccount');
-      showLoader(true);
-      try {
-        if (token) {
-          await callApi('logoutUser', { token: token });
-        }
-      } catch (e) {}
-      showLoader(false);
-      clearSessionAndShowAuth();
-      showToast('Anda telah keluar dari aplikasi.');
+      closeModal('modalSubscription');
+      showAuthScreen();
+      showToast('Anda telah keluar dari akun.');
+      if (token) {
+        try { await callApi('logoutUser', { token: token }); } catch (e) {}
+      }
     }
 
-    // ==================== LUPA KATA SANDI (OTP EMAIL) ====================
+    function handleLogoutFromPaywall() {
+      handleLogout();
+    }
+
+    // ==================== 2. PENGATURAN & PROFIL AKUN ====================
+    function openAccountModal() {
+      updateUserHeaderUI();
+      openModal('modalAccount');
+    }
+
+    function updateUserHeaderUI() {
+      if (!CURRENT_SESSION.user) return;
+      const u = CURRENT_SESSION.user;
+      const sub = CURRENT_SESSION.subscription || u.subscription;
+
+      document.getElementById('headerUserHandle').textContent = '@' + (u.username || 'user');
+      document.getElementById('profileFullName').textContent = u.nama_lengkap || '-';
+      document.getElementById('profileUsername').textContent = '@' + (u.username || '-') + ' • ' + (u.email || '-');
+      document.getElementById('prof_nama').value = u.nama_lengkap || '';
+      document.getElementById('prof_email').value = u.email || '';
+
+      const badgeEl = document.getElementById('profilePlanBadge');
+      const expiryEl = document.getElementById('profileExpiryLabel');
+      const proPill = document.getElementById('headerUpgradePill');
+
+      if (sub) {
+        const isPro = sub.paket === 'PRO';
+        badgeEl.textContent = isPro ? 'PRO PERSONAL' : 'TRIAL (MAKS 1 UNIT)';
+        badgeEl.className = isPro
+          ? 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white'
+          : 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500 text-white';
+        expiryEl.textContent = 'Aktif s/d ' + (sub.expired_at || '-') + ' (' + (sub.days_left || 0) + ' hari)';
+        if (proPill) {
+          if (isPro) proPill.classList.add('hidden');
+          else proPill.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function handleUpdateProfileSubmit(e) {
+      e.preventDefault();
+      const nama = document.getElementById('prof_nama').value.trim();
+      const email = document.getElementById('prof_email').value.trim();
+
+      setLoading(true);
+      try {
+        const res = await callApi('updateOwnProfile', {
+          token: CURRENT_SESSION.token,
+          payload: { nama_lengkap: nama, email: email }
+        });
+        setLoading(false);
+        if (res && res.success) {
+          CURRENT_SESSION.user = res.user;
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+            token: CURRENT_SESSION.token,
+            user: res.user
+          }));
+          updateUserHeaderUI();
+          showToast(res.message || 'Profil diperbarui.');
+        } else {
+          showToast((res && res.error) || 'Gagal memperbarui profil.', 'error');
+        }
+      } catch (err) {
+        setLoading(false);
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function handleChangePasswordSubmit(e) {
+      e.preventDefault();
+      const oldPass = document.getElementById('cp_old').value;
+      const newPass = document.getElementById('cp_new').value;
+
+      setLoading(true);
+      try {
+        const res = await callApi('changeOwnPassword', {
+          token: CURRENT_SESSION.token,
+          oldPass: oldPass,
+          newPass: newPass
+        });
+        setLoading(false);
+        if (res && res.success) {
+          document.getElementById('cp_old').value = '';
+          document.getElementById('cp_new').value = '';
+          showToast(res.message || 'Kata sandi diperbarui.');
+        } else {
+          showToast((res && res.error) || 'Gagal mengubah kata sandi.', 'error');
+        }
+      } catch (err) {
+        setLoading(false);
+        showToast(err.message, 'error');
+      }
+    }
+
+    // ==================== 3. API CONFIG & LUPA SANDI ====================
+    function openApiConfigModal() {
+      document.getElementById('cfg_gas_url').value = getActiveGasUrl().includes('GANTI_DENGAN_ID') ? '' : getActiveGasUrl();
+      openModal('modalApiConfig');
+    }
+
+    function saveGasUrlConfig() {
+      const val = document.getElementById('cfg_gas_url').value.trim();
+      if (!val || !val.startsWith('https://script.google.com/macros/s/')) {
+        showToast('URL harus berawalan https://script.google.com/macros/s/', 'error');
+        return;
+      }
+      localStorage.setItem(GAS_URL_OVERRIDE_KEY, val);
+      closeModal('modalApiConfig');
+      showToast('URL Web App Apps Script berhasil disimpan.');
+    }
+
     function openForgotPasswordModal() {
       resetForgotModalSteps();
-      document.getElementById('fp_identifier').value = document.getElementById('login_identifier').value.trim();
       openModal('modalForgotPassword');
     }
 
@@ -1746,23 +1405,23 @@
     async function handleRequestOtp() {
       const identifier = document.getElementById('fp_identifier').value.trim();
       if (!identifier) {
-        showToast('Masukkan username atau email terdaftar terlebih dahulu.', 'error');
+        showToast('Masukkan username atau email terdaftar.', 'error');
         return;
       }
-      showLoader(true);
+      setLoading(true);
       try {
         const res = await callApi('requestPasswordReset', { identifier: identifier });
-        showLoader(false);
-        if (res.success) {
-          document.getElementById('fp_sent_to').textContent = res.maskedEmail || 'email terdaftar';
+        setLoading(false);
+        if (res && res.success) {
+          document.getElementById('fp_sent_to').textContent = res.maskedEmail || identifier;
           document.getElementById('fpStep1').classList.add('hidden');
           document.getElementById('fpStep2').classList.remove('hidden');
-          showToast(res.message);
+          showToast(res.message || 'Kode OTP dikirim ke email.');
         } else {
-          showToast(res.error || 'Gagal mengirim OTP.', 'error');
+          showToast((res && res.error) || 'Gagal mengirim OTP.', 'error');
         }
       } catch (err) {
-        showLoader(false);
+        setLoading(false);
         showToast(err.message, 'error');
       }
     }
@@ -1770,450 +1429,37 @@
     async function handleConfirmOtpReset() {
       const identifier = document.getElementById('fp_identifier').value.trim();
       const otp = document.getElementById('fp_otp').value.trim();
-      const newPass = document.getElementById('fp_new_password').value;
+      const newPassword = document.getElementById('fp_new_password').value;
 
-      if (otp.length !== 6) {
-        showToast('Masukkan 6 digit kode OTP dari email Anda.', 'error');
-        return;
-      }
-      if (newPass.length < 6) {
-        showToast('Kata sandi baru minimal 6 karakter.', 'error');
-        return;
-      }
-
-      showLoader(true);
+      setLoading(true);
       try {
         const res = await callApi('confirmPasswordReset', {
           identifier: identifier,
           otp: otp,
-          newPassword: newPass
+          newPassword: newPassword
         });
-        showLoader(false);
-        if (res.success) {
+        setLoading(false);
+        if (res && res.success) {
           closeModal('modalForgotPassword');
-          showToast(res.message);
+          showToast(res.message || 'Kata sandi berhasil direset.');
         } else {
-          showToast(res.error || 'Gagal mereset kata sandi.', 'error');
+          showToast((res && res.error) || 'OTP tidak valid.', 'error');
         }
       } catch (err) {
-        showLoader(false);
+        setLoading(false);
         showToast(err.message, 'error');
       }
     }
 
-    // ==================== PROFIL AKUN ====================
-    function openAccountModal() {
-      updateUserHeaderUI();
-      document.getElementById('formChangePassword').reset();
-      openModal('modalAccount');
-    }
-
-    async function handleUpdateProfileSubmit(e) {
-      e.preventDefault();
-      const nama = document.getElementById('prof_nama').value.trim();
-      const email = document.getElementById('prof_email').value.trim();
-      showLoader(true);
-      try {
-        const res = await callApi('updateOwnProfile', {
-          token: CURRENT_SESSION.token,
-          payload: { nama_lengkap: nama, email: email }
-        });
-        showLoader(false);
-        if (res.success) {
-          CURRENT_SESSION.user = res.user;
-          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
-            token: CURRENT_SESSION.token,
-            user: res.user,
-            isDemo: IS_LOCAL_DEMO
-          }));
-          updateUserHeaderUI();
-          showToast(res.message);
-        } else {
-          showToast(res.error, 'error');
-        }
-      } catch (err) {
-        showLoader(false);
-        showToast(err.message, 'error');
-      }
-    }
-
-    async function handleChangePasswordSubmit(e) {
-      e.preventDefault();
-      const oldPass = document.getElementById('cp_old').value;
-      const newPass = document.getElementById('cp_new').value;
-      showLoader(true);
-      try {
-        const res = await callApi('changeOwnPassword', {
-          token: CURRENT_SESSION.token,
-          oldPass: oldPass,
-          newPass: newPass
-        });
-        showLoader(false);
-        if (res.success) {
-          document.getElementById('formChangePassword').reset();
-          showToast(res.message);
-        } else {
-          showToast(res.error, 'error');
-        }
-      } catch (err) {
-        showLoader(false);
-        showToast(err.message, 'error');
-      }
-    }
-
-    // ==================== LOAD DATA & RENDER UI ====================
-    function refreshData() {
-      loadAllData(true);
-    }
-
-    async function loadAllData(notify = false) {
-      if (!CURRENT_SESSION.token) return;
-      showLoader(true);
-      try {
-        const res = await callApi('getAppData', { token: CURRENT_SESSION.token });
-        showLoader(false);
-        if (res.success) {
-          if (res.subscription) {
-            CURRENT_SESSION.subscription = res.subscription;
-            if (CURRENT_SESSION.user) CURRENT_SESSION.user.subscription = res.subscription;
-            updateUserHeaderUI();
-          }
-          if (res.subscriptionBlocked || (res.subscription && res.subscription.is_blocked)) {
-            openSubscriptionModal(true);
-            return;
-          }
-          if (res.data && res.data.owner && CURRENT_SESSION.user && res.data.owner.id_user !== CURRENT_SESSION.user.id_user) {
-            clearSessionAndShowAuth('Ketidakcocokan identitas sesi terdeteksi. Silakan masuk ulang.');
-            return;
-          }
-          APP_DATA = res.data;
-          renderApp();
-          if (notify) showToast('Data berhasil disinkronkan.');
-        } else if (res.sessionExpired) {
-          clearSessionAndShowAuth(res.error);
-        } else {
-          showToast(res.error || 'Gagal memuat data.', 'error');
-        }
-      } catch (err) {
-        showLoader(false);
-        showToast(err.message, 'error');
-      }
-    }
-
-    function renderApp() {
-      renderSummaryCards();
-      renderFeaturedAlert();
-      renderMonitoringList();
-      renderGarageList();
-      populateDropdowns();
-      renderHistoryList();
-    }
-
-    function renderSummaryCards() {
-      const s = APP_DATA.summary || {};
-      const totalUnit = Number(s.totalKendaraan) || 0;
-      const attentionCount = (Number(s.totalOverdue) || 0) + (Number(s.totalWarning) || 0);
-      const biaya = Number(s.biayaBulanIni) || 0;
-
-      document.getElementById('vehicleCountBadge').textContent = totalUnit + ' unit';
-      document.getElementById('statAttentionCount').textContent = attentionCount + ' Unit';
-      document.getElementById('statMonthlyExpense').textContent = 'Rp ' + biaya.toLocaleString('id-ID');
-    }
-
-    function renderFeaturedAlert() {
-      const reminders = APP_DATA.reminders || [];
-      const urgent = reminders.find(r => r.status === 'OVERDUE') || reminders.find(r => r.status === 'WARNING') || reminders[0];
-
-      const cardEl = document.getElementById('featuredAlertCard');
-      const titleEl = document.getElementById('featuredTitle');
-      const subEl = document.getElementById('featuredSubtitle');
-      const dateEl = document.getElementById('featuredDateNote');
-      const kmEl = document.getElementById('featuredKmNote');
-
-      if (!urgent) {
-        activeMessageTargetId = null;
-        cardEl.className = 'bg-brand-orange text-white rounded-3xl p-5 shadow-lg shadow-orange-500/25 relative overflow-hidden transition-all';
-        titleEl.textContent = 'Garasi Masih Kosong';
-        subEl.textContent = 'Tambahkan kendaraan pertama Anda untuk memulai pemantauan jadwal servis.';
-        dateEl.textContent = 'Jadwal: Belum diatur';
-        kmEl.textContent = '0 Unit';
-        return;
-      }
-
-      activeMessageTargetId = urgent.id_kendaraan;
-      titleEl.textContent = urgent.nama_kendaraan + ' (' + urgent.no_polisi + ')';
-
-      if (urgent.status === 'OVERDUE') {
-        cardEl.className = 'bg-red-600 text-white rounded-3xl p-5 shadow-lg shadow-red-600/30 relative overflow-hidden transition-all';
-        subEl.textContent = 'JATUH TEMPO! Kendaraan sudah melewati batas target servis berkala.';
-      } else if (urgent.status === 'WARNING') {
-        cardEl.className = 'bg-brand-orange text-white rounded-3xl p-5 shadow-lg shadow-orange-500/25 relative overflow-hidden transition-all';
-        subEl.textContent = 'Segera jadwalkan perawatan berkala sebelum melewati batas.';
-      } else if (urgent.status === 'NEW') {
-        cardEl.className = 'bg-indigo-600 text-white rounded-3xl p-5 shadow-lg shadow-indigo-600/25 relative overflow-hidden transition-all';
-        subEl.textContent = 'Unit baru terdaftar. Silakan catat servis pertama untuk mengaktifkan pengingat.';
-      } else {
-        cardEl.className = 'bg-emerald-600 text-white rounded-3xl p-5 shadow-lg shadow-emerald-600/25 relative overflow-hidden transition-all';
-        subEl.textContent = 'Kondisi terawat! Masih dalam batas aman jadwal servis berikutnya.';
-      }
-
-      dateEl.textContent = urgent.target_tgl ? ('Target: ' + urgent.target_tgl) : 'Jadwal: Rutin';
-      kmEl.textContent = Number(urgent.odometer_saat_ini).toLocaleString('id-ID') + ' KM';
-    }
-
-    function renderMonitoringList() {
-      const box = document.getElementById('monitoringList');
-      const reminders = APP_DATA.reminders || [];
-
-      if (reminders.length === 0) {
-        box.innerHTML = `
-          <div class="bg-white rounded-3xl p-6 text-center space-y-2.5 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500">Belum ada unit kendaraan di akun Anda.</p>
-            <button onclick="openKendaraanModal()" class="px-4 py-2 rounded-full bg-brand-orange text-white text-xs font-bold shadow-md">
-              + Tambah Unit Pertama
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      box.innerHTML = reminders.map(r => {
-        let badgeStyle = 'bg-emerald-100 text-emerald-700';
-        let ringColor = '#10B981';
-        let progressPct = 35;
-
-        if (r.status === 'OVERDUE') {
-          badgeStyle = 'bg-red-100 text-red-700';
-          ringColor = '#EF4444';
-          progressPct = 100;
-        } else if (r.status === 'WARNING') {
-          badgeStyle = 'bg-amber-100 text-amber-800';
-          ringColor = '#F59E0B';
-          progressPct = 82;
-        } else if (r.status === 'NEW') {
-          badgeStyle = 'bg-sky-100 text-sky-700';
-          ringColor = '#0EA5E9';
-          progressPct = 15;
-        }
-
-        const radius = 15;
-        const circumference = 2 * Math.PI * radius;
-        const dashOffset = circumference - (progressPct / 100) * circumference;
-
-        const sisaInfo = r.sisa_km !== null
-          ? (r.sisa_km <= 0
-              ? `<span class="text-red-600 font-bold">Lewat ${Math.abs(r.sisa_km).toLocaleString('id-ID')} KM</span>`
-              : `Sisa ${r.sisa_km.toLocaleString('id-ID')} KM`)
-          : (r.target_tgl ? `Target ${escapeHtml(r.target_tgl)}` : 'Belum ada target');
-
-        return `
-          <div class="bg-white rounded-3xl p-4 shadow-sm flex items-center justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-extrabold text-slate-900">${escapeHtml(r.no_polisi)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeStyle}">${escapeHtml(r.status_text)}</span>
-              </div>
-              <p class="text-xs font-semibold text-slate-600 truncate mt-0.5">${escapeHtml(r.nama_kendaraan)}</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">
-                Odo: <b class="text-slate-700">${Number(r.odometer_saat_ini).toLocaleString('id-ID')} KM</b> • ${sisaInfo}
-              </p>
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openQuickOdoModal('${r.id_kendaraan}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold transition" title="Update Kilometer">
-                +KM
-              </button>
-              <button onclick="openMessageModal('${r.id_kendaraan}')" class="w-8 h-8 rounded-xl bg-orange-50 hover:bg-orange-100 text-brand-orange flex items-center justify-center text-xs transition" title="Kirim Pesan Pengingat">
-                💬
-              </button>
-              <svg class="w-9 h-9 -rotate-90" viewBox="0 0 38 38">
-                <circle cx="19" cy="19" r="${radius}" fill="none" stroke="#F1F5F9" stroke-width="3.5"></circle>
-                <circle cx="19" cy="19" r="${radius}" fill="none" stroke="${ringColor}" stroke-width="3.5"
-                  stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"></circle>
-              </svg>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderGarageList() {
-      const box = document.getElementById('garageList');
-      const list = APP_DATA.kendaraan || [];
-
-      if (list.length === 0) {
-        box.innerHTML = `
-          <div class="bg-white rounded-3xl p-6 text-center space-y-2.5 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500">Garasi kendaraan Anda masih kosong.</p>
-            <button onclick="openKendaraanModal()" class="px-4 py-2 rounded-full bg-indigo-600 text-white text-xs font-bold shadow-md">
-              + Daftarkan Kendaraan
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      box.innerHTML = list.map(k => {
-        const safeJenis = (k.jenis === 'Mobil' || k.jenis === 'Motor') ? k.jenis : 'Motor';
-        const safeTahun = (Number(k.tahun) >= 1980 && Number(k.tahun) <= 2035) ? Number(k.tahun) : '-';
-        const rawOdo = Number(k.odometer_saat_ini);
-        const safeOdo = (!isNaN(rawOdo) && rawOdo >= 0 && rawOdo <= 100000000) ? rawOdo : 0;
-
-        return `
-        <div class="bg-white rounded-3xl p-4 shadow-sm space-y-3">
-          <div class="flex items-start justify-between">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">${escapeHtml(safeJenis)} • ${safeTahun}</span>
-              <h3 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(k.no_polisi)}</h3>
-              <p class="text-xs font-semibold text-slate-600">${escapeHtml(k.nama_kendaraan)}</p>
-              ${k.catatan ? `<p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(k.catatan)}</p>` : ''}
-            </div>
-            <div class="text-right">
-              <span class="block text-[10px] text-slate-400 font-semibold">Odometer</span>
-              <span class="text-sm font-extrabold text-brand-orange">${safeOdo.toLocaleString('id-ID')} KM</span>
-            </div>
-          </div>
-          <div class="pt-2.5 border-t border-slate-100 flex items-center gap-2">
-            <button onclick="openQuickOdoModal('${k.id_kendaraan}')" class="flex-1 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
-              📍 Update KM
-            </button>
-            <button onclick="openEditKendaraanModal('${k.id_kendaraan}')" class="flex-1 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition">
-              ✏️ Edit
-            </button>
-            <button onclick="confirmDeleteKendaraan('${k.id_kendaraan}', '${escapeHtml(k.no_polisi)}')" class="py-1.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold transition" title="Hapus Unit">
-              🗑️
-            </button>
-          </div>
-        </div>
-      `;
-      }).join('');
-    }
-
-    function renderGarageList() {
-      const box = document.getElementById('garageList');
-      const list = APP_DATA.kendaraan || [];
-
-      if (list.length === 0) {
-        box.innerHTML = `
-          <div class="bg-white rounded-3xl p-6 text-center space-y-2.5 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500">Garasi kendaraan Anda masih kosong.</p>
-            <button onclick="openKendaraanModal()" class="px-4 py-2 rounded-full bg-indigo-600 text-white text-xs font-bold shadow-md">
-              + Daftarkan Kendaraan
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      box.innerHTML = list.map(k => `
-        <div class="bg-white rounded-3xl p-4 shadow-sm space-y-3">
-          <div class="flex items-start justify-between">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">${escapeHtml(k.jenis)} • ${k.tahun || '-'}</span>
-              <h3 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(k.no_polisi)}</h3>
-              <p class="text-xs font-semibold text-slate-600">${escapeHtml(k.nama_kendaraan)}</p>
-              ${k.catatan ? `<p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(k.catatan)}</p>` : ''}
-            </div>
-            <div class="text-right">
-              <span class="block text-[10px] text-slate-400 font-semibold">Odometer</span>
-              <span class="text-sm font-extrabold text-brand-orange">${Number(k.odometer_saat_ini).toLocaleString('id-ID')} KM</span>
-            </div>
-          </div>
-          <div class="pt-2.5 border-t border-slate-100 flex items-center gap-2">
-            <button onclick="openQuickOdoModal('${k.id_kendaraan}')" class="flex-1 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
-              📍 Update KM
-            </button>
-            <button onclick="openEditKendaraanModal('${k.id_kendaraan}')" class="flex-1 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition">
-              ✏️ Edit
-            </button>
-            <button onclick="confirmDeleteKendaraan('${k.id_kendaraan}', '${escapeHtml(k.no_polisi)}')" class="py-1.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold transition" title="Hapus Unit">
-              🗑️
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function populateDropdowns() {
-      const list = APP_DATA.kendaraan || [];
-      const srvSelect = document.getElementById('srv_kendaraan');
-      const filterSelect = document.getElementById('filterLogVehicle');
-
-      let srvHtml = '<option value="">-- Pilih Unit --</option>';
-      let filterHtml = '<option value="ALL">Semua Unit</option>';
-
-      list.forEach(k => {
-        const label = `${k.no_polisi} - ${k.nama_kendaraan}`;
-        srvHtml += `<option value="${k.id_kendaraan}">${escapeHtml(label)}</option>`;
-        filterHtml += `<option value="${k.id_kendaraan}">${escapeHtml(label)}</option>`;
-      });
-
-      srvSelect.innerHTML = srvHtml;
-      filterSelect.innerHTML = filterHtml;
-    }
-
-    function renderHistoryList() {
-      const box = document.getElementById('historyList');
-      const searchTxt = (document.getElementById('searchLogInput').value || '').toLowerCase();
-      const filterVeh = document.getElementById('filterLogVehicle').value;
-
-      let logs = APP_DATA.logs || [];
-      if (filterVeh !== 'ALL') {
-        logs = logs.filter(l => l.id_kendaraan === filterVeh);
-      }
-      if (searchTxt) {
-        logs = logs.filter(l =>
-          (l.no_polisi && l.no_polisi.toLowerCase().includes(searchTxt)) ||
-          (l.kategori_servis && l.kategori_servis.toLowerCase().includes(searchTxt)) ||
-          (l.bengkel && l.bengkel.toLowerCase().includes(searchTxt)) ||
-          (l.rincian_servis && l.rincian_servis.toLowerCase().includes(searchTxt))
-        );
-      }
-
-      if (logs.length === 0) {
-        box.innerHTML = `
-          <div class="bg-white rounded-3xl p-6 text-center text-xs text-slate-400 shadow-sm">
-            Belum ada riwayat servis yang cocok.
-          </div>
-        `;
-        return;
-      }
-
-      box.innerHTML = logs.map(l => `
-        <div class="bg-white rounded-3xl p-4 shadow-sm space-y-2">
-          <div class="flex items-start justify-between">
-            <div>
-              <span class="text-xs font-extrabold text-indigo-700">${escapeHtml(l.no_polisi)}</span>
-              <span class="text-[11px] text-slate-400 ml-1.5">• ${escapeHtml(l.tanggal_servis)}</span>
-              <h4 class="text-xs font-bold text-slate-900 mt-1">${escapeHtml(l.kategori_servis || 'Servis Berkala')}</h4>
-            </div>
-            <span class="text-xs font-extrabold text-emerald-600">Rp ${Number(l.biaya || 0).toLocaleString('id-ID')}</span>
-          </div>
-          <p class="text-[11px] text-slate-500">
-            KM Servis: <b class="text-slate-700">${Number(l.odometer_servis).toLocaleString('id-ID')} KM</b> • Bengkel: ${escapeHtml(l.bengkel || '-')}
-          </p>
-          ${l.rincian_servis ? `<p class="text-[11px] text-slate-400">${escapeHtml(l.rincian_servis)}</p>` : ''}
-          <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-[10px] font-bold text-brand-orange">
-              Target Next: ${l.target_km_next > 0 ? Number(l.target_km_next).toLocaleString('id-ID') + ' KM' : '-'} ${l.target_tgl_next ? '/ ' + escapeHtml(l.target_tgl_next) : ''}
-            </span>
-            <button onclick="confirmDeleteLog('${l.id_servis}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[10px] font-bold transition">
-              Hapus
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // ==================== NAVIGASI TAB ====================
+    // ==================== 4. NAVIGASI TAB & DATA DASHBOARD ====================
     function switchTab(tabName) {
-      document.querySelectorAll('.tab-pane').forEach(el => {
+      document.querySelectorAll('.tab-pane').forEach(function(el) {
         el.classList.add('hidden');
       });
-      const target = document.getElementById('tab-' + tabName);
-      if (target) target.classList.remove('hidden');
+      const targetPane = document.getElementById('tab-' + tabName);
+      if (targetPane) targetPane.classList.remove('hidden');
 
-      document.querySelectorAll('.nav-button').forEach(btn => {
+      document.querySelectorAll('.nav-button').forEach(function(btn) {
         btn.classList.remove('text-brand-orange');
         btn.classList.add('text-slate-400');
       });
@@ -2224,127 +1470,347 @@
       }
     }
 
-    // ==================== CRUD KENDARAAN & ODOMETER ====================
-    function openKendaraanModal() {
-      const sub = CURRENT_SESSION.subscription || (CURRENT_SESSION.user && CURRENT_SESSION.user.subscription);
-      if (sub && sub.is_blocked) {
-        openSubscriptionModal(true);
-        return;
+    async function refreshData() {
+      if (!CURRENT_SESSION.token) return;
+      setLoading(true);
+      try {
+        const res = await callApi('getAppData', { token: CURRENT_SESSION.token });
+        setLoading(false);
+
+        if (!res || !res.success) {
+          if (res && res.sessionExpired) {
+            handleLogout();
+          } else {
+            showToast((res && res.error) || 'Gagal memuat data.', 'error');
+          }
+          return;
+        }
+
+        if (res.subscription) {
+          CURRENT_SESSION.subscription = res.subscription;
+          if (CURRENT_SESSION.user) CURRENT_SESSION.user.subscription = res.subscription;
+          updateUserHeaderUI();
+        }
+
+        if (res.subscriptionBlocked) {
+          openSubscriptionModal(true);
+          return;
+        }
+
+        APP_DATA = res.data || APP_DATA;
+        renderAll();
+      } catch (err) {
+        setLoading(false);
+        showToast(err.message, 'error');
       }
-      const currentUnits = (APP_DATA.kendaraan || []).length;
-      if (sub && sub.max_vehicles > 0 && currentUnits >= sub.max_vehicles) {
-        showToast('Batas Mode Trial maksimal 1 kendaraan.', 'error');
-        openSubscriptionModal(false);
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderGarageList();
+      populateDropdowns();
+      renderHistoryList();
+    }
+
+    function renderDashboard() {
+      const summary = APP_DATA.summary || { totalKendaraan: 0, totalOverdue: 0, totalWarning: 0, biayaBulanIni: 0 };
+      const reminders = APP_DATA.reminders || [];
+
+      document.getElementById('vehicleCountBadge').textContent = summary.totalKendaraan + ' unit';
+      document.getElementById('statAttentionCount').textContent = (summary.totalOverdue + summary.totalWarning) + ' Unit';
+      document.getElementById('statMonthlyExpense').textContent = formatRupiah(summary.biayaBulanIni);
+
+      // Featured Alert Card
+      const urgent = reminders.find(function(r) { return r.status === 'OVERDUE'; }) ||
+                     reminders.find(function(r) { return r.status === 'WARNING'; }) ||
+                     reminders[0];
+
+      const cardEl = document.getElementById('featuredAlertCard');
+      const titleEl = document.getElementById('featuredTitle');
+      const subEl = document.getElementById('featuredSubtitle');
+      const dateNoteEl = document.getElementById('featuredDateNote');
+      const kmNoteEl = document.getElementById('featuredKmNote');
+
+      if (!urgent) {
+        activeMessageTargetId = null;
+        cardEl.className = 'bg-brand-orange text-white rounded-3xl p-5 shadow-lg shadow-orange-500/25 relative overflow-hidden transition-all';
+        titleEl.textContent = 'Belum Ada Kendaraan';
+        subEl.textContent = 'Klik tombol "+" di pojok kanan atas untuk mendaftarkan motor atau mobil Anda.';
+        dateNoteEl.textContent = 'Garasi Kosong';
+        kmNoteEl.textContent = '0 Unit';
+      } else {
+        activeMessageTargetId = urgent.id_kendaraan;
+        if (urgent.status === 'OVERDUE') {
+          cardEl.className = 'bg-red-600 text-white rounded-3xl p-5 shadow-lg shadow-red-600/30 relative overflow-hidden transition-all';
+        } else if (urgent.status === 'WARNING') {
+          cardEl.className = 'bg-brand-orange text-white rounded-3xl p-5 shadow-lg shadow-orange-500/25 relative overflow-hidden transition-all';
+        } else {
+          cardEl.className = 'bg-emerald-600 text-white rounded-3xl p-5 shadow-lg shadow-emerald-600/25 relative overflow-hidden transition-all';
+        }
+        const hasUrgentSisaKm = urgent.sisa_km !== null && urgent.sisa_km !== undefined && !isNaN(Number(urgent.sisa_km));
+        titleEl.textContent = urgent.no_polisi + ' — ' + urgent.nama_kendaraan;
+        subEl.textContent = urgent.status_text + (hasUrgentSisaKm ? ' (Sisa ' + Number(urgent.sisa_km).toLocaleString('id-ID') + ' KM)' : '');
+        dateNoteEl.textContent = urgent.target_tgl ? 'Target: ' + urgent.target_tgl : 'Jadwal: Rutin';
+        kmNoteEl.textContent = Number(urgent.odometer_saat_ini || 0).toLocaleString('id-ID') + ' KM';
+      }
+
+      // Watchlist List
+      const listEl = document.getElementById('monitoringList');
+      if (reminders.length === 0) {
+        listEl.innerHTML = '<div class="bg-white rounded-2xl p-5 text-center text-slate-400 text-xs">Belum ada unit kendaraan di garasi Anda.</div>';
         return;
       }
 
-      document.getElementById('modalKendaraanTitle').textContent = 'Tambah Kendaraan Baru';
-      document.getElementById('formKendaraanModal').reset();
+      listEl.innerHTML = reminders.map(function(item) {
+        let badgeClass = 'bg-emerald-100 text-emerald-700';
+        if (item.status === 'OVERDUE') badgeClass = 'bg-red-100 text-red-700';
+        else if (item.status === 'WARNING') badgeClass = 'bg-amber-100 text-amber-700';
+        else if (item.status === 'NEW') badgeClass = 'bg-indigo-100 text-indigo-700';
+
+        const icon = item.jenis === 'Mobil' ? '🚗' : '🛵';
+        const hasItemSisaKm = item.sisa_km !== null && item.sisa_km !== undefined && !isNaN(Number(item.sisa_km));
+        const sisaText = hasItemSisaKm
+          ? (Number(item.sisa_km) <= 0
+              ? 'Lewat ' + Math.abs(Number(item.sisa_km)).toLocaleString('id-ID') + ' KM'
+              : 'Sisa ' + Number(item.sisa_km).toLocaleString('id-ID') + ' KM')
+          : 'Belum diatur';
+
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-lg shrink-0">${icon}</div>
+                <div>
+                  <span class="text-[11px] font-extrabold text-indigo-700 tracking-wide">${escapeHtml(item.no_polisi)}</span>
+                  <h4 class="text-xs font-bold text-slate-900">${escapeHtml(item.nama_kendaraan)}</h4>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass} shrink-0">${escapeHtml(item.status_text)}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-[11px]">
+              <div>
+                <span class="block text-slate-400 text-[10px]">Odometer Saat Ini</span>
+                <span class="font-extrabold text-slate-800">${Number(item.odometer_saat_ini).toLocaleString('id-ID')} KM</span>
+              </div>
+              <div class="text-right">
+                <span class="block text-slate-400 text-[10px]">Target Servis</span>
+                <span class="font-extrabold text-indigo-700">${item.target_km > 0 ? Number(item.target_km).toLocaleString('id-ID') + ' KM' : '-'}</span>
+                <span class="block text-[10px] text-slate-500">${sisaText}</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center gap-2">
+              <button onclick="openQuickOdoModal('${item.id_kendaraan}')" class="flex-1 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
+                📍 Update KM
+              </button>
+              <button onclick="openMessageModalForVehicle('${item.id_kendaraan}')" class="flex-1 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition">
+                💬 Pengingat
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGarageList() {
+      const list = APP_DATA.kendaraan || [];
+      const container = document.getElementById('garageList');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 text-center space-y-2 shadow-sm">
+            <p class="text-sm font-bold text-slate-800">Garasi Masih Kosong</p>
+            <p class="text-xs text-slate-400">Tambahkan kendaraan pertama Anda untuk mulai mencatat riwayat servis.</p>
+            <button onclick="openKendaraanModal()" class="mt-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">+ Tambah Kendaraan</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(function(k) {
+        const icon = k.jenis === 'Mobil' ? '🚗' : '🛵';
+        return `
+          <div class="bg-white rounded-3xl p-4 shadow-sm space-y-3">
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-xl flex items-center justify-center">${icon}</div>
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-extrabold tracking-wider">${escapeHtml(k.no_polisi)}</span>
+                  <h3 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(k.nama_kendaraan)}</h3>
+                  <p class="text-[11px] text-slate-400">${escapeHtml(k.jenis)} • Tahun ${k.tahun || '-'}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="block text-[10px] text-slate-400">Odometer</span>
+                <span class="text-xs font-extrabold text-indigo-700">${Number(k.odometer_saat_ini).toLocaleString('id-ID')} KM</span>
+              </div>
+            </div>
+
+            ${k.catatan ? `<p class="text-[11px] text-slate-500 bg-slate-50 px-3 py-1.5 rounded-xl">${escapeHtml(k.catatan)}</p>` : ''}
+
+            <div class="pt-2.5 border-t border-slate-100 flex items-center gap-2">
+              <button onclick="openQuickOdoModal('${k.id_kendaraan}')" class="flex-1 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
+                📍 Update KM
+              </button>
+              <button onclick="openEditKendaraanModal('${k.id_kendaraan}')" class="flex-1 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition">
+                ✏️ Edit
+              </button>
+              <button onclick="confirmDeleteKendaraan('${k.id_kendaraan}', '${escapeHtml(k.no_polisi)}')" class="py-1.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold transition" title="Hapus Unit">
+                🗑️
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function populateDropdowns() {
+      const list = APP_DATA.kendaraan || [];
+      const srvSelect = document.getElementById('srv_kendaraan');
+      const filterSelect = document.getElementById('filterLogVehicle');
+
+      const curSrvVal = srvSelect.value;
+      const curFilterVal = filterSelect.value;
+
+      srvSelect.innerHTML = '<option value="">-- Pilih Unit --</option>' + list.map(function(k) {
+        return `<option value="${k.id_kendaraan}">${escapeHtml(k.no_polisi)} - ${escapeHtml(k.nama_kendaraan)}</option>`;
+      }).join('');
+
+      filterSelect.innerHTML = '<option value="ALL">Semua Unit</option>' + list.map(function(k) {
+        return `<option value="${k.id_kendaraan}">${escapeHtml(k.no_polisi)}</option>`;
+      }).join('');
+
+      if (curSrvVal) srvSelect.value = curSrvVal;
+      if (curFilterVal) filterSelect.value = curFilterVal;
+    }
+
+    function renderHistoryList() {
+      const logs = APP_DATA.logs || [];
+      const keyword = (document.getElementById('searchLogInput').value || '').toLowerCase().trim();
+      const filterUnit = document.getElementById('filterLogVehicle').value;
+      const container = document.getElementById('historyList');
+
+      const filtered = logs.filter(function(l) {
+        if (filterUnit !== 'ALL' && l.id_kendaraan !== filterUnit) return false;
+        if (!keyword) return true;
+        const hay = [l.no_polisi, l.kategori_servis, l.bengkel, l.rincian_servis].join(' ').toLowerCase();
+        return hay.includes(keyword);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="bg-white rounded-3xl p-6 text-center text-slate-400 text-xs">Belum ada catatan riwayat servis yang cocok.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function(l) {
+        return `
+          <div class="bg-white rounded-3xl p-4 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">${escapeHtml(l.no_polisi)}</span>
+                  <span class="text-[11px] text-slate-400 font-semibold">${escapeHtml(l.tanggal_servis)}</span>
+                </div>
+                <h4 class="text-xs font-extrabold text-slate-900 mt-1">${escapeHtml(l.kategori_servis || 'Servis Berkala')}</h4>
+              </div>
+              <span class="text-xs font-extrabold text-emerald-700">${formatRupiah(l.biaya)}</span>
+            </div>
+
+            ${l.rincian_servis ? `<p class="text-[11px] text-slate-600">${escapeHtml(l.rincian_servis)}</p>` : ''}
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
+              <span>📍 ${Number(l.odometer_servis).toLocaleString('id-ID')} KM ${l.bengkel ? '• 🏪 ' + escapeHtml(l.bengkel) : ''}</span>
+              <button onclick="confirmDeleteLog('${l.id_servis}')" class="text-red-500 hover:text-red-700 font-bold">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 5. CRUD KENDARAAN & QUICK ODOMETER ====================
+    function openKendaraanModal() {
+      document.getElementById('modalKendaraanTitle').textContent = 'Tambah Kendaraan';
       document.getElementById('modal_k_id').value = '';
+      document.getElementById('modal_k_nopol').value = '';
+      document.getElementById('modal_k_nama').value = '';
       document.getElementById('modal_k_jenis').value = 'Motor';
       document.getElementById('modal_k_tahun').value = new Date().getFullYear();
+      document.getElementById('modal_k_odo').value = '';
+      document.getElementById('modal_k_catatan').value = '';
       openModal('modalKendaraan');
     }
 
-    function openEditKendaraanModal(id) {
-      const k = (APP_DATA.kendaraan || []).find(item => item.id_kendaraan === id);
+    function openEditKendaraanModal(idKendaraan) {
+      const k = (APP_DATA.kendaraan || []).find(function(x) { return x.id_kendaraan === idKendaraan; });
       if (!k) return;
-      const safeJenis = (k.jenis === 'Mobil' || k.jenis === 'Motor') ? k.jenis : 'Motor';
-      const safeTahun = (Number(k.tahun) >= 1980 && Number(k.tahun) <= 2035) ? Number(k.tahun) : '';
-      const rawOdo = Number(k.odometer_saat_ini);
-      const safeOdo = (!isNaN(rawOdo) && rawOdo >= 0 && rawOdo <= 100000000) ? rawOdo : 0;
-
-      document.getElementById('modalKendaraanTitle').textContent = 'Edit Data Kendaraan';
+      document.getElementById('modalKendaraanTitle').textContent = 'Edit Kendaraan';
       document.getElementById('modal_k_id').value = k.id_kendaraan;
       document.getElementById('modal_k_nopol').value = k.no_polisi;
       document.getElementById('modal_k_nama').value = k.nama_kendaraan;
-      document.getElementById('modal_k_jenis').value = safeJenis;
-      document.getElementById('modal_k_tahun').value = safeTahun;
-      document.getElementById('modal_k_odo').value = safeOdo;
+      document.getElementById('modal_k_jenis').value = k.jenis || 'Motor';
+      document.getElementById('modal_k_tahun').value = k.tahun || '';
+      document.getElementById('modal_k_odo').value = k.odometer_saat_ini || 0;
       document.getElementById('modal_k_catatan').value = k.catatan || '';
       openModal('modalKendaraan');
     }
 
     async function handleSaveKendaraanModal(e) {
       e.preventDefault();
-      if (!CURRENT_SESSION.token) {
-        showToast('Sesi berakhir. Silakan login kembali.', 'error');
-        return;
-      }
+      const payload = {
+        id_kendaraan: document.getElementById('modal_k_id').value.trim(),
+        no_polisi: document.getElementById('modal_k_nopol').value.trim().toUpperCase(),
+        nama_kendaraan: document.getElementById('modal_k_nama').value.trim(),
+        jenis: document.getElementById('modal_k_jenis').value,
+        tahun: document.getElementById('modal_k_tahun').value,
+        odometer_saat_ini: document.getElementById('modal_k_odo').value,
+        catatan: document.getElementById('modal_k_catatan').value.trim()
+      };
 
-      const noPolisi = document.getElementById('modal_k_nopol').value.trim().toUpperCase();
-      const namaKendaraan = document.getElementById('modal_k_nama').value.trim();
-      const jenis = document.getElementById('modal_k_jenis').value || 'Motor';
-      const tahunVal = parseInt(document.getElementById('modal_k_tahun').value, 10) || new Date().getFullYear();
-      const odoRaw = String(document.getElementById('modal_k_odo').value || '0').replace(/[^\d]/g, '');
-      const odometerVal = Math.max(0, parseInt(odoRaw, 10) || 0);
-      const catatan = document.getElementById('modal_k_catatan').value.trim();
-
-      if (!noPolisi || !namaKendaraan) {
-        showToast('Nomor Polisi dan Merk/Model wajib diisi.', 'error');
-        return;
-      }
-
-      const btn = document.getElementById('btnSaveKendaraanModal');
-      btn.disabled = true;
-      showLoader(true);
-
+      setLoading(true);
       try {
         const res = await callApi('saveKendaraan', {
           token: CURRENT_SESSION.token,
-          payload: {
-            id_kendaraan: document.getElementById('modal_k_id').value,
-            no_polisi: noPolisi,
-            nama_kendaraan: namaKendaraan,
-            jenis: jenis,
-            tahun: tahunVal,
-            odometer_saat_ini: odometerVal,
-            catatan: catatan
-          }
+          payload: payload
         });
-        showLoader(false);
-        btn.disabled = false;
-        if (res.success) {
+        setLoading(false);
+        if (res && res.success) {
           closeModal('modalKendaraan');
-          showToast(res.message);
-          await loadAllData();
-        } else if (res.subscriptionBlocked) {
-          closeModal('modalKendaraan');
-          openSubscriptionModal(true);
-        } else if (res.limitReached) {
+          showToast(res.message || 'Data kendaraan berhasil disimpan.');
+          refreshData();
+        } else if (res && res.limitReached) {
           closeModal('modalKendaraan');
           showToast(res.error, 'error');
           openSubscriptionModal(false);
         } else {
-          showToast(res.error || 'Gagal menyimpan data kendaraan.', 'error');
+          showToast((res && res.error) || 'Gagal menyimpan kendaraan.', 'error');
         }
       } catch (err) {
-        showLoader(false);
-        btn.disabled = false;
+        setLoading(false);
         showToast(err.message, 'error');
       }
     }
 
-    function confirmDeleteKendaraan(id, nopol) {
-      openConfirmDialog(
-        'Hapus Kendaraan',
-        `Hapus unit ${nopol} beserta seluruh riwayat servisnya?`,
+    function confirmDeleteKendaraan(idKendaraan, nopol) {
+      showConfirmDialog(
+        'Hapus Kendaraan?',
+        'Unit ' + nopol + ' beserta seluruh riwayat servisnya akan dihapus permanen.',
         async function() {
-          showLoader(true);
+          setLoading(true);
           try {
             const res = await callApi('deleteKendaraan', {
               token: CURRENT_SESSION.token,
-              idKendaraan: id
+              idKendaraan: idKendaraan
             });
-            showLoader(false);
-            if (res.success) {
-              showToast(res.message);
-              loadAllData();
+            setLoading(false);
+            if (res && res.success) {
+              showToast(res.message || 'Unit berhasil dihapus.');
+              refreshData();
             } else {
-              showToast(res.error, 'error');
+              showToast((res && res.error) || 'Gagal menghapus kendaraan.', 'error');
             }
           } catch (err) {
-            showLoader(false);
+            setLoading(false);
             showToast(err.message, 'error');
           }
         }
@@ -2354,78 +1820,61 @@
     function openQuickOdoSelector() {
       const list = APP_DATA.kendaraan || [];
       if (list.length === 0) {
-        showToast('Tambahkan unit kendaraan terlebih dahulu.', 'error');
+        showToast('Tambahkan kendaraan terlebih dahulu.', 'error');
         openKendaraanModal();
         return;
       }
       openQuickOdoModal(list[0].id_kendaraan);
     }
 
-    function openQuickOdoModal(id) {
-      const k = (APP_DATA.kendaraan || []).find(item => item.id_kendaraan === id);
+    function openQuickOdoModal(idKendaraan) {
+      const k = (APP_DATA.kendaraan || []).find(function(x) { return x.id_kendaraan === idKendaraan; });
       if (!k) return;
       document.getElementById('quick_odo_kid').value = k.id_kendaraan;
-      document.getElementById('quick_odo_unit_name').textContent = `${k.no_polisi} — ${k.nama_kendaraan}`;
-      document.getElementById('quick_odo_current').textContent = `Odometer terakhir: ${Number(k.odometer_saat_ini).toLocaleString('id-ID')} KM`;
-      const input = document.getElementById('quick_odo_val');
-      input.value = k.odometer_saat_ini;
-      input.min = k.odometer_saat_ini;
+      document.getElementById('quick_odo_unit_name').textContent = k.no_polisi + ' — ' + k.nama_kendaraan;
+      document.getElementById('quick_odo_current').textContent = 'Odometer saat ini: ' + Number(k.odometer_saat_ini).toLocaleString('id-ID') + ' KM';
+      document.getElementById('quick_odo_val').value = Number(k.odometer_saat_ini);
       openModal('modalQuickOdo');
     }
 
     function bumpOdo(delta) {
-      const input = document.getElementById('quick_odo_val');
-      input.value = (Number(input.value) || 0) + delta;
+      const el = document.getElementById('quick_odo_val');
+      const cur = Number(el.value) || 0;
+      el.value = cur + delta;
     }
 
     async function handleQuickOdoSubmit(e) {
       e.preventDefault();
-      const btn = document.getElementById('btnSaveQuickOdo');
-      btn.disabled = true;
-      showLoader(true);
+      const idKendaraan = document.getElementById('quick_odo_kid').value;
+      const newOdo = document.getElementById('quick_odo_val').value;
 
+      setLoading(true);
       try {
         const res = await callApi('updateOdometer', {
           token: CURRENT_SESSION.token,
-          idKendaraan: document.getElementById('quick_odo_kid').value,
-          newOdo: document.getElementById('quick_odo_val').value
+          idKendaraan: idKendaraan,
+          newOdo: newOdo
         });
-        showLoader(false);
-        btn.disabled = false;
-        if (res.success) {
+        setLoading(false);
+        if (res && res.success) {
           closeModal('modalQuickOdo');
-          showToast(res.message);
-          loadAllData();
+          showToast(res.message || 'Odometer diperbarui.');
+          refreshData();
         } else {
-          showToast(res.error, 'error');
+          showToast((res && res.error) || 'Gagal memperbarui odometer.', 'error');
         }
       } catch (err) {
-        showLoader(false);
-        btn.disabled = false;
+        setLoading(false);
         showToast(err.message, 'error');
       }
     }
 
-    // ==================== CATAT & HAPUS SERVIS ====================
-    function toggleTag(btn, label) {
-      const idx = selectedServiceTags.indexOf(label);
-      if (idx > -1) {
-        selectedServiceTags.splice(idx, 1);
-        btn.classList.remove('bg-indigo-600', 'text-white');
-        btn.classList.add('bg-slate-100', 'text-slate-600');
-      } else {
-        selectedServiceTags.push(label);
-        btn.classList.remove('bg-slate-100', 'text-slate-600');
-        btn.classList.add('bg-indigo-600', 'text-white');
-      }
-      document.getElementById('srv_kategori').value = selectedServiceTags.join(', ');
-    }
-
+    // ==================== 6. CATAT SERVIS & PENGINGAT ====================
     function onServiceVehicleSelected() {
       const id = document.getElementById('srv_kendaraan').value;
-      const k = (APP_DATA.kendaraan || []).find(item => item.id_kendaraan === id);
+      const k = (APP_DATA.kendaraan || []).find(function(x) { return x.id_kendaraan === id; });
       if (k) {
-        document.getElementById('srv_odometer').value = k.odometer_saat_ini;
+        document.getElementById('srv_odometer').value = Number(k.odometer_saat_ini) || 0;
         autoCalculateTargets();
       }
     }
@@ -2435,23 +1884,40 @@
       if (odo > 0) {
         document.getElementById('srv_target_km').value = odo + 2500;
       }
-      if (!document.getElementById('srv_target_tgl').value) {
-        const d = new Date();
-        d.setDate(d.getDate() + 60);
-        document.getElementById('srv_target_tgl').value = d.toISOString().split('T')[0];
+      const baseDateStr = document.getElementById('srv_tanggal').value;
+      if (baseDateStr) {
+        const d = new Date(baseDateStr);
+        if (!isNaN(d.getTime())) {
+          d.setDate(d.getDate() + 60);
+          document.getElementById('srv_target_tgl').value = d.toISOString().split('T')[0];
+        }
       }
     }
 
-    function addKmQuick(addKm) {
-      const base = Number(document.getElementById('srv_odometer').value) || 0;
-      document.getElementById('srv_target_km').value = base + addKm;
+    function toggleTag(btn, tagName) {
+      const idx = selectedServiceTags.indexOf(tagName);
+      if (idx > -1) {
+        selectedServiceTags.splice(idx, 1);
+        btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      } else {
+        selectedServiceTags.push(tagName);
+        btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-indigo-600 text-white shadow-sm transition';
+      }
+      document.getElementById('srv_kategori').value = selectedServiceTags.join(', ');
     }
 
-    function addDaysQuick(addDays) {
-      const baseStr = document.getElementById('srv_tanggal').value || new Date().toISOString().split('T')[0];
-      const d = new Date(baseStr);
-      d.setDate(d.getDate() + addDays);
-      document.getElementById('srv_target_tgl').value = d.toISOString().split('T')[0];
+    function addKmQuick(deltaKm) {
+      const odo = Number(document.getElementById('srv_odometer').value) || 0;
+      document.getElementById('srv_target_km').value = odo + deltaKm;
+    }
+
+    function addDaysQuick(days) {
+      const baseDateStr = document.getElementById('srv_tanggal').value || new Date().toISOString().split('T')[0];
+      const d = new Date(baseDateStr);
+      if (!isNaN(d.getTime())) {
+        d.setDate(d.getDate() + days);
+        document.getElementById('srv_target_tgl').value = d.toISOString().split('T')[0];
+      }
     }
 
     function resetServiceForm() {
@@ -2459,118 +1925,117 @@
       document.getElementById('srv_tanggal').value = new Date().toISOString().split('T')[0];
       selectedServiceTags = [];
       document.getElementById('srv_kategori').value = '';
-      document.querySelectorAll('#serviceTagList button').forEach(b => {
-        b.classList.remove('bg-indigo-600', 'text-white');
-        b.classList.add('bg-slate-100', 'text-slate-600');
+      document.querySelectorAll('#serviceTagList button').forEach(function(b) {
+        b.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
       });
     }
 
     async function handleSaveService(e) {
       e.preventDefault();
-      const btn = document.getElementById('btnSaveService');
-      btn.disabled = true;
-      showLoader(true);
+      const payload = {
+        id_kendaraan: document.getElementById('srv_kendaraan').value,
+        tanggal_servis: document.getElementById('srv_tanggal').value,
+        odometer_servis: document.getElementById('srv_odometer').value,
+        kategori_servis: document.getElementById('srv_kategori').value || 'Servis Berkala',
+        biaya: document.getElementById('srv_biaya').value || 0,
+        bengkel: document.getElementById('srv_bengkel').value.trim(),
+        rincian_servis: document.getElementById('srv_rincian').value.trim(),
+        target_km_next: document.getElementById('srv_target_km').value || 0,
+        target_tgl_next: document.getElementById('srv_target_tgl').value
+      };
 
+      setLoading(true);
       try {
         const res = await callApi('saveLogServis', {
           token: CURRENT_SESSION.token,
-          payload: {
-            id_kendaraan: document.getElementById('srv_kendaraan').value,
-            tanggal_servis: document.getElementById('srv_tanggal').value,
-            odometer_servis: document.getElementById('srv_odometer').value,
-            kategori_servis: document.getElementById('srv_kategori').value || 'Servis Berkala',
-            biaya: document.getElementById('srv_biaya').value,
-            bengkel: document.getElementById('srv_bengkel').value,
-            rincian_servis: document.getElementById('srv_rincian').value,
-            target_km_next: document.getElementById('srv_target_km').value,
-            target_tgl_next: document.getElementById('srv_target_tgl').value
-          }
+          payload: payload
         });
-        showLoader(false);
-        btn.disabled = false;
-        if (res.success) {
-          showToast(res.message);
+        setLoading(false);
+        if (res && res.success) {
           resetServiceForm();
-          switchTab('dashboard');
-          loadAllData();
+          showToast(res.message || 'Riwayat servis disimpan.');
+          switchTab('riwayat');
+          refreshData();
         } else {
-          showToast(res.error, 'error');
+          showToast((res && res.error) || 'Gagal menyimpan catatan servis.', 'error');
         }
       } catch (err) {
-        showLoader(false);
-        btn.disabled = false;
+        setLoading(false);
         showToast(err.message, 'error');
       }
     }
 
     function confirmDeleteLog(idServis) {
-      openConfirmDialog(
-        'Hapus Riwayat Servis',
-        'Apakah Anda yakin ingin menghapus catatan servis ini?',
+      showConfirmDialog(
+        'Hapus Catatan Servis?',
+        'Riwayat perawatan ini akan dihapus permanen dari daftar.',
         async function() {
-          showLoader(true);
+          setLoading(true);
           try {
             const res = await callApi('deleteLogServis', {
               token: CURRENT_SESSION.token,
               idServis: idServis
             });
-            showLoader(false);
-            if (res.success) {
-              showToast(res.message);
-              loadAllData();
+            setLoading(false);
+            if (res && res.success) {
+              showToast(res.message || 'Catatan servis dihapus.');
+              refreshData();
             } else {
-              showToast(res.error, 'error');
+              showToast((res && res.error) || 'Gagal menghapus catatan.', 'error');
             }
           } catch (err) {
-            showLoader(false);
+            setLoading(false);
             showToast(err.message, 'error');
           }
         }
       );
     }
 
-    // ==================== PESAN PENGINGAT (WHATSAPP & EMAIL) ====================
+    // ==================== 7. PESAN PENGINGAT (WHATSAPP & EMAIL) ====================
     function openMessageModalCurrentUrgent() {
       if (!activeMessageTargetId) {
-        showToast('Belum ada unit kendaraan yang terdaftar.', 'error');
+        showToast('Belum ada unit kendaraan yang dipantau.', 'error');
         return;
       }
-      openMessageModal(activeMessageTargetId);
+      openMessageModalForVehicle(activeMessageTargetId);
     }
 
-    async function openMessageModal(idKendaraan) {
+    async function openMessageModalForVehicle(idKendaraan) {
       activeMessageTargetId = idKendaraan;
-      showLoader(true);
+      setLoading(true);
       try {
         const res = await callApi('generateReminderMessage', {
           token: CURRENT_SESSION.token,
           idKendaraan: idKendaraan
         });
-        showLoader(false);
-        if (res.success) {
-          document.getElementById('reminderMessageContent').value = res.data.messageText;
+        setLoading(false);
+        if (res && res.success && res.data) {
+          document.getElementById('reminderMessageContent').value = res.data.messageText || '';
           openModal('modalMessage');
         } else {
-          showToast(res.error, 'error');
+          showToast((res && res.error) || 'Gagal membuat pesan pengingat.', 'error');
         }
       } catch (err) {
-        showLoader(false);
+        setLoading(false);
         showToast(err.message, 'error');
       }
     }
 
     function sendViaWhatsApp() {
       const text = document.getElementById('reminderMessageContent').value;
-      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+      if (!text) return;
+      const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     function copyReminderMessage() {
-      const ta = document.getElementById('reminderMessageContent');
-      ta.select();
-      ta.setSelectionRange(0, 99999);
+      const textarea = document.getElementById('reminderMessageContent');
+      if (!textarea) return;
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
       try {
         document.execCommand('copy');
-        showToast('Teks pengingat berhasil disalin!');
+        showToast('Teks pengingat berhasil disalin ke clipboard.');
       } catch (e) {
         showToast('Gagal menyalin teks.', 'error');
       }
@@ -2578,82 +2043,163 @@
 
     async function triggerEmailNotification() {
       if (!activeMessageTargetId) return;
-      showLoader(true);
+      setLoading(true);
       try {
         const res = await callApi('sendReminderEmail', {
           token: CURRENT_SESSION.token,
           idKendaraan: activeMessageTargetId
         });
-        showLoader(false);
-        if (res.success) {
-          closeModal('modalMessage');
-          showToast(res.message);
-        } else if (res.limitReached) {
+        setLoading(false);
+        if (res && res.success) {
+          showToast(res.message || 'Pengingat email terkirim.');
+        } else if (res && res.limitReached) {
           closeModal('modalMessage');
           showToast(res.error, 'error');
           openSubscriptionModal(false);
         } else {
-          showToast(res.error, 'error');
+          showToast((res && res.error) || 'Gagal mengirim email.', 'error');
         }
       } catch (err) {
-        showLoader(false);
+        setLoading(false);
         showToast(err.message, 'error');
       }
     }
 
-    // ==================== UTILITAS MODAL, TOAST & LOADER ====================
+    // ==================== 8. PAYWALL & UPGRADE PAKET PRO PERSONAL ====================
+    function openSubscriptionModal(isLocked) {
+      IS_PAYWALL_LOCKED = !!isLocked;
+      const closeBtn = document.getElementById('btnCloseSubModal');
+      const badgeTag = document.getElementById('subBadgeTag');
+      const titleEl = document.getElementById('subModalTitle');
+      const bannerEl = document.getElementById('subAlertBanner');
+
+      const sub = CURRENT_SESSION.subscription || (CURRENT_SESSION.user && CURRENT_SESSION.user.subscription);
+      if (sub && sub.pricing) {
+        document.getElementById('labelPrice3M').textContent = formatRupiah(sub.pricing.harga_pro_3bulan || 10000);
+        document.getElementById('labelPrice1Y').textContent = formatRupiah(sub.pricing.harga_pro_tahunan || 50000);
+        document.getElementById('subPaymentInstruction').textContent = sub.pricing.info_pembayaran || '';
+        document.getElementById('btnPayLynkId').href = sub.pricing.lynk_id_url || 'https://lynk.id/supri_11';
+      }
+
+      if (IS_PAYWALL_LOCKED) {
+        closeBtn.classList.add('hidden');
+        badgeTag.textContent = '🔒 AKSES TERKUNCI';
+        badgeTag.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700';
+        titleEl.textContent = 'Masa Berlaku Akun Berakhir';
+        bannerEl.textContent = (sub && sub.block_message) || 'Masa berlaku Trial Anda telah habis. Silakan upgrade ke Paket Pro Personal.';
+      } else {
+        closeBtn.classList.remove('hidden');
+        badgeTag.textContent = '⭐ PAKET PRO PERSONAL';
+        badgeTag.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800';
+        titleEl.textContent = 'Upgrade ke Pro Personal';
+        bannerEl.textContent = 'Nikmati kendaraan tanpa batas (Unlimited) & notifikasi pengingat email harian otomatis.';
+      }
+
+      openModal('modalSubscription');
+    }
+
+    function selectProPlan(planCode) {
+      SELECTED_PRO_PLAN = planCode;
+      const card3M = document.getElementById('planCard3M');
+      const card1Y = document.getElementById('planCard1Y');
+      document.getElementById('radioPlan3M').checked = planCode === '3M';
+      document.getElementById('radioPlan1Y').checked = planCode === '1Y';
+
+      if (planCode === '3M') {
+        card3M.className = 'block cursor-pointer rounded-2xl border-2 border-brand-orange bg-orange-50/40 p-3.5 transition';
+        card1Y.className = 'block cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-3.5 transition';
+      } else {
+        card1Y.className = 'block cursor-pointer rounded-2xl border-2 border-brand-orange bg-orange-50/40 p-3.5 transition';
+        card3M.className = 'block cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-3.5 transition';
+      }
+    }
+
+    function confirmPaymentViaWhatsApp() {
+      const u = CURRENT_SESSION.user || {};
+      const sub = CURRENT_SESSION.subscription || {};
+      const waAdmin = (sub.pricing && sub.pricing.whatsapp_admin) || '6287724444591';
+      const paketLabel = SELECTED_PRO_PLAN === '1Y' ? 'Pro Personal 1 Tahun (Rp 50.000)' : 'Pro Personal 3 Bulan (Rp 10.000)';
+      const msg =
+        'Halo Admin MotoCare, saya ingin konfirmasi pembayaran upgrade paket:\n' +
+        '• Username: ' + (u.username || '-') + '\n' +
+        '• Email: ' + (u.email || '-') + '\n' +
+        '• Paket: ' + paketLabel + '\n\n' +
+        'Mohon aktivasi akun saya. Terima kasih!';
+      window.open('https://wa.me/' + waAdmin + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    }
+
+    async function checkActivationStatus() {
+      await refreshData();
+      const sub = CURRENT_SESSION.subscription;
+      if (sub && !sub.is_blocked) {
+        closeModal('modalSubscription');
+        showToast('Status akun aktif! (' + sub.paket + ')');
+      } else {
+        showToast('Akun masih menunggu aktivasi admin.', 'error');
+      }
+    }
+
+    // ==================== 9. HELPER UI (MODAL, TOAST, FORMAT) ====================
     function openModal(id) {
       const el = document.getElementById(id);
-      if (el) {
-        el.classList.remove('hidden');
-        el.classList.add('flex');
-      }
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
     }
 
     function closeModal(id) {
+      if (id === 'modalSubscription' && IS_PAYWALL_LOCKED) return;
       const el = document.getElementById(id);
-      if (el) {
-        el.classList.add('hidden');
-        el.classList.remove('flex');
-      }
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
     }
 
-    function openConfirmDialog(title, message, onConfirm) {
+    function showConfirmDialog(title, message, onConfirm) {
       document.getElementById('confirmTitle').textContent = title;
       document.getElementById('confirmMessage').textContent = message;
       confirmCallback = onConfirm;
       openModal('modalConfirm');
     }
 
-    function showLoader(show) {
-      const el = document.getElementById('globalLoader');
-      if (show) {
-        el.classList.remove('hidden');
-        el.classList.add('flex');
+    function showToast(message, type) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      const toast = document.createElement('div');
+      const isErr = type === 'error';
+      toast.className = (isErr ? 'bg-red-600' : 'bg-slate-900') +
+        ' text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl pointer-events-auto fade-in flex items-center justify-between gap-2';
+      toast.innerHTML = '<span>' + (isErr ? '⚠️ ' : '✅ ') + escapeHtml(message) + '</span>';
+      box.appendChild(toast);
+      setTimeout(function() {
+        toast.remove();
+      }, 3600);
+    }
+
+    function setLoading(isLoading) {
+      const loader = document.getElementById('globalLoader');
+      if (!loader) return;
+      if (isLoading) {
+        loader.classList.remove('hidden');
+        loader.classList.add('flex');
       } else {
-        el.classList.add('hidden');
-        el.classList.remove('flex');
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
       }
     }
 
-    function showToast(message, type = 'success') {
-      const box = document.getElementById('toastBox');
-      const div = document.createElement('div');
-      const bg = type === 'error' ? 'bg-red-600' : 'bg-slate-900';
-      div.className = `${bg} text-white px-4 py-3 rounded-2xl text-xs font-bold shadow-xl transition-opacity duration-300`;
-      div.textContent = message;
-      box.appendChild(div);
-      setTimeout(() => {
-        div.style.opacity = '0';
-        setTimeout(() => div.remove(), 300);
-      }, 3200);
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function escapeHtml(text) {
-      if (text === null || text === undefined) return '';
-      const div = document.createElement('div');
-      div.textContent = String(text);
-      return div.innerHTML;
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      return 'Rp ' + n.toLocaleString('id-ID');
     }
   </script>
 </body>
