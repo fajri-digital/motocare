@@ -316,6 +316,10 @@
 
       <!-- Tombol Profil Pengguna & Tambah Unit -->
       <div class="flex items-center space-x-2">
+        <button id="headerUpgradePill" onclick="openSubscriptionModal(false)" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] font-extrabold shadow-md transition active:scale-95" title="Upgrade ke Paket Pro Personal">
+          <span>⭐</span> Pro
+        </button>
+
         <button onclick="openAccountModal()" class="flex items-center space-x-1.5 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-3 py-1.5 rounded-full text-left transition active:scale-95" title="Profil Akun & Pengaturan">
           <span class="text-xs">👤</span>
           <div>
@@ -656,20 +660,20 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: PROFIL PENGGUNA, UBAH PROFIL & LOGOUT ==================== -->
-  <div id="modalAccount" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 fade-in">
-    <div class="bg-white w-full max-w-sm rounded-[28px] p-5 shadow-2xl relative space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <h3 class="text-sm font-bold text-slate-800">Profil Akun Pengguna</h3>
-        <button onclick="closeModal('modalAccount')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">✕</button>
-      </div>
-
-      <div class="bg-indigo-50/80 rounded-2xl p-3.5 flex items-center justify-between">
-        <div>
-          <p id="profileFullName" class="text-sm font-extrabold text-indigo-950">-</p>
-          <p id="profileUsername" class="text-xs text-indigo-600 font-medium">@username</p>
+      <div class="bg-indigo-50/80 rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <div>
+            <p id="profileFullName" class="text-sm font-extrabold text-indigo-950">-</p>
+            <p id="profileUsername" class="text-xs text-indigo-600 font-medium">@username</p>
+          </div>
+          <span id="profilePlanBadge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500 text-white">TRIAL</span>
         </div>
-        <span id="profileConnBadge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white">TERHUBUNG</span>
+        <div class="pt-2 border-t border-indigo-100 flex items-center justify-between text-[11px]">
+          <span id="profileExpiryLabel" class="text-slate-600 font-semibold">Masa aktif: -</span>
+          <button type="button" onclick="closeModal('modalAccount'); openSubscriptionModal(false);" class="font-extrabold text-brand-orange hover:underline">
+            ⭐ Upgrade Pro
+          </button>
+        </div>
       </div>
 
       <form id="formUpdateProfile" onsubmit="handleUpdateProfileSubmit(event)" class="space-y-2.5 border-t border-slate-100 pt-3">
@@ -838,6 +842,103 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: PAYWALL & UPGRADE PAKET PRO PERSONAL ==================== -->
+  <div id="modalSubscription" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden items-center justify-center p-4 fade-in">
+    <div class="bg-white w-full max-w-sm rounded-[30px] p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto space-y-4">
+      <!-- Header Modal -->
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="subBadgeTag" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700">
+            🔒 AKSES TERKUNCI
+          </span>
+          <h3 id="subModalTitle" class="text-base font-extrabold text-slate-900 mt-1.5">Masa Berlaku Mode Trial Habis</h3>
+        </div>
+        <button id="btnCloseSubModal" onclick="closeModal('modalSubscription')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200 shrink-0">✕</button>
+      </div>
+
+      <!-- Pesan Status Langganan -->
+      <div id="subAlertBanner" class="bg-orange-50 border border-orange-200 rounded-2xl p-3 text-xs text-orange-950 leading-relaxed">
+        Masa berlaku Mode Trial Gratis (3 Bulan) Anda telah habis. Silakan pilih <b>Paket Pro Personal</b> di bawah ini untuk melanjutkan penggunaan aplikasi.
+      </div>
+
+      <!-- Pilihan Paket Pro Personal -->
+      <div class="space-y-2.5">
+        <p class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Pilih Paket Pro Personal:</p>
+
+        <label onclick="selectProPlan('3M')" id="planCard3M" class="block cursor-pointer rounded-2xl border-2 border-brand-orange bg-orange-50/40 p-3.5 transition">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="pro_plan_choice" id="radioPlan3M" value="3M" checked class="accent-orange-500 w-4 h-4">
+              <div>
+                <span class="block text-xs font-extrabold text-slate-900">Pro Personal — 3 Bulan</span>
+                <span class="block text-[10px] text-slate-500">Aktif 90 hari penuh</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <span id="labelPrice3M" class="block text-sm font-extrabold text-brand-orange">Rp 10.000</span>
+              <span class="block text-[10px] text-slate-400">/ 3 bulan</span>
+            </div>
+          </div>
+        </label>
+
+        <label onclick="selectProPlan('1Y')" id="planCard1Y" class="block cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-3.5 transition">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="pro_plan_choice" id="radioPlan1Y" value="1Y" class="accent-orange-500 w-4 h-4">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-slate-900">Pro Personal — 1 Tahun</span>
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[9px] font-extrabold">HEMAT</span>
+                </div>
+                <span class="block text-[10px] text-slate-500">Aktif 365 hari penuh</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <span id="labelPrice1Y" class="block text-sm font-extrabold text-indigo-700">Rp 50.000</span>
+              <span class="block text-[10px] text-slate-400">/ tahun</span>
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Keuntungan Paket Pro Personal -->
+      <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-3 space-y-1.5">
+        <p class="text-[11px] font-extrabold text-indigo-950">✨ Keuntungan Paket Pro Personal:</p>
+        <ul class="text-[11px] text-indigo-900 space-y-1">
+          <li class="flex items-center gap-1.5"><span>✅</span> <b>Kendaraan Tak Terbatas</b> (Unlimited Unit Motor & Mobil)</li>
+          <li class="flex items-center gap-1.5"><span>✅</span> <b>Notifikasi Pengingat Email Harian</b> Otomatis</li>
+          <li class="flex items-center gap-1.5"><span>✅</span> Riwayat Servis & Pengingat WhatsApp Lengkap</li>
+        </ul>
+      </div>
+
+      <!-- Info Pembayaran dari Sheet Pengaturan -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-[11px] text-slate-700">
+        <span class="block font-extrabold text-slate-900 mb-0.5">💳 Instruksi Pembayaran:</span>
+        <span id="subPaymentInstruction">Hubungi WhatsApp 087724444591 atau bayar langsung melalui Lynk.id: https://lynk.id/supri_11</span>
+      </div>
+
+      <!-- Tombol Aksi Pembayaran & Verifikasi -->
+      <div class="space-y-2 pt-1">
+        <a id="btnPayLynkId" href="https://lynk.id/supri_11" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-2xl bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-extrabold shadow-lg shadow-orange-500/30 flex items-center justify-center gap-2 active:scale-98 transition">
+          <span>🛒</span> Bayar via Lynk.id (supri_11)
+        </a>
+
+        <button type="button" onclick="confirmPaymentViaWhatsApp()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 active:scale-98 transition">
+          <span>📲</span> Konfirmasi WhatsApp (087724444591)
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="checkActivationStatus()" class="py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-extrabold transition">
+            🔄 Cek Aktivasi
+          </button>
+          <button type="button" onclick="handleLogoutFromPaywall()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
+            🚪 Keluar Akun
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toastBox" class="fixed top-4 inset-x-4 max-w-sm mx-auto z-50 pointer-events-none flex flex-col gap-2"></div>
 
@@ -862,8 +963,12 @@
 
     let CURRENT_SESSION = {
       token: null,
-      user: null
+      user: null,
+      subscription: null
     };
+
+    let SELECTED_PRO_PLAN = '3M';
+    let IS_PAYWALL_LOCKED = false;
 
     let APP_DATA = {
       kendaraan: [],
@@ -1044,16 +1149,33 @@
       };
 
       if (action === 'verifySession') {
-        return { success: true, user: user };
+        return { success: true, user: user, subscription: user.subscription };
       }
       if (action === 'loginUser' || action === 'registerUser') {
+        const exp = new Date(Date.now() + 90 * 86400000).toISOString().split('T')[0];
+        const sub = {
+          status: 'AKTIF',
+          paket: 'TRIAL',
+          expired_at: exp,
+          days_left: 90,
+          max_vehicles: 1,
+          is_blocked: false,
+          pricing: {
+            whatsapp_admin: '6287724444591',
+            lynk_id_url: 'https://lynk.id/supri_11',
+            info_pembayaran: 'Hubungi WhatsApp 087724444591 atau bayar langsung melalui Lynk.id: https://lynk.id/supri_11',
+            harga_pro_3bulan: 10000,
+            harga_pro_tahunan: 50000
+          }
+        };
         const u = {
           id_user: 'USR-DEMO01',
           username: (params.identifier || (params.payload && params.payload.username) || 'pengguna_demo').toLowerCase(),
           nama_lengkap: (params.payload && params.payload.nama_lengkap) || 'Pengguna Preview',
-          email: (params.payload && params.payload.email) || 'preview@motocare.id'
+          email: (params.payload && params.payload.email) || 'preview@motocare.id',
+          subscription: sub
         };
-        return { success: true, token: 'DEMO-TOKEN-01', user: u };
+        return { success: true, token: 'DEMO-TOKEN-01', user: u, subscription: sub };
       }
       if (action === 'logoutUser') {
         return { success: true };
@@ -1130,6 +1252,13 @@
           const idx = db.kendaraan.findIndex(x => x.id_kendaraan === p.id_kendaraan);
           if (idx > -1) Object.assign(db.kendaraan[idx], p);
         } else {
+          if (db.kendaraan.length >= 1) {
+            return {
+              success: false,
+              limitReached: true,
+              error: 'Batas Mode Trial maksimal 1 kendaraan. Upgrade ke Paket Pro Personal untuk kendaraan tak terbatas!'
+            };
+          }
           db.kendaraan.push(Object.assign({ id_kendaraan: 'KD-' + Date.now().toString().slice(-4), id_user: user.id_user }, p));
         }
         saveLocalDemoDb(db);
@@ -1276,6 +1405,14 @@
       shellEl.classList.add('flex');
 
       updateUserHeaderUI();
+
+      // Cek apakah masa Trial 3 bulan sudah habis atau status NONAKTIF
+      const sub = CURRENT_SESSION.subscription || (CURRENT_SESSION.user && CURRENT_SESSION.user.subscription);
+      if (sub && sub.is_blocked) {
+        openSubscriptionModal(true);
+        return;
+      }
+
       switchTab('dashboard');
       loadAllData();
     }
@@ -1283,6 +1420,8 @@
     function updateUserHeaderUI() {
       if (!CURRENT_SESSION.user) return;
       const u = CURRENT_SESSION.user;
+      const sub = CURRENT_SESSION.subscription || u.subscription;
+
       document.getElementById('headerUserName').textContent = u.nama_lengkap || u.username;
       document.getElementById('headerUserHandle').textContent = '@' + u.username;
       document.getElementById('profileFullName').textContent = u.nama_lengkap || '-';
@@ -1290,13 +1429,152 @@
       document.getElementById('prof_nama').value = u.nama_lengkap || '';
       document.getElementById('prof_email').value = u.email || '';
 
-      const badge = document.getElementById('profileConnBadge');
-      if (badge) {
-        badge.textContent = IS_LOCAL_DEMO ? 'MODE PREVIEW' : 'TERHUBUNG';
-        badge.className = IS_LOCAL_DEMO
-          ? 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500 text-white'
-          : 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white';
+      const planBadge = document.getElementById('profilePlanBadge');
+      const expiryLbl = document.getElementById('profileExpiryLabel');
+      const upgradePill = document.getElementById('headerUpgradePill');
+
+      if (sub) {
+        const isPro = sub.paket === 'PRO';
+        if (planBadge) {
+          planBadge.textContent = isPro ? 'PRO PERSONAL' : ('TRIAL • ' + sub.days_left + ' HARI');
+          planBadge.className = isPro
+            ? 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white'
+            : 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500 text-white';
+        }
+        if (expiryLbl) {
+          expiryLbl.textContent = (isPro ? 'Aktif s.d. ' : 'Trial s.d. ') + (sub.expired_at || '-') + (isPro ? ' (Unlimited)' : ' (Maks. 1 Unit)');
+        }
+        if (upgradePill) {
+          if (isPro) {
+            upgradePill.classList.add('hidden');
+          } else {
+            upgradePill.classList.remove('hidden');
+          }
+        }
       }
+    }
+
+    // ==================== MANAJEMEN POP-UP PAYWALL & UPGRADE PRO ====================
+    function openSubscriptionModal(lockedMode = false) {
+      IS_PAYWALL_LOCKED = Boolean(lockedMode);
+      const sub = CURRENT_SESSION.subscription || (CURRENT_SESSION.user && CURRENT_SESSION.user.subscription) || {};
+      const pricing = sub.pricing || {};
+
+      const price3M = Number(pricing.harga_pro_3bulan) || 10000;
+      const price1Y = Number(pricing.harga_pro_tahunan) || 50000;
+
+      document.getElementById('labelPrice3M').textContent = 'Rp ' + price3M.toLocaleString('id-ID');
+      document.getElementById('labelPrice1Y').textContent = 'Rp ' + price1Y.toLocaleString('id-ID');
+      document.getElementById('subPaymentInstruction').textContent =
+        pricing.info_pembayaran || 'Hubungi WhatsApp 087724444591 atau bayar langsung melalui Lynk.id: https://lynk.id/supri_11';
+
+      const lynkBtn = document.getElementById('btnPayLynkId');
+      if (lynkBtn) {
+        lynkBtn.href = pricing.lynk_id_url || 'https://lynk.id/supri_11';
+      }
+
+      const closeBtn = document.getElementById('btnCloseSubModal');
+      const badgeTag = document.getElementById('subBadgeTag');
+      const titleEl = document.getElementById('subModalTitle');
+      const alertBanner = document.getElementById('subAlertBanner');
+
+      if (IS_PAYWALL_LOCKED) {
+        closeBtn.classList.add('hidden');
+        badgeTag.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700';
+        badgeTag.textContent = '🔒 AKSES TERKUNCI';
+        titleEl.textContent = sub.block_reason === 'STATUS_NONAKTIF'
+          ? 'Akun Anda Dinonaktifkan'
+          : (sub.block_reason === 'PRO_EXPIRED' ? 'Masa Aktif Pro Personal Habis' : 'Masa Berlaku Mode Trial Habis');
+        alertBanner.textContent = sub.block_message || 'Masa berlaku Mode Trial Gratis (3 Bulan) telah habis. Silakan pilih Paket Pro Personal untuk melanjutkan penggunaan aplikasi.';
+      } else {
+        closeBtn.classList.remove('hidden');
+        badgeTag.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800';
+        badgeTag.textContent = '⭐ UPGRADE PRO PERSONAL';
+        titleEl.textContent = 'Buka Akses Kendaraan Tak Terbatas';
+        alertBanner.textContent = 'Anda sedang menggunakan Mode Trial Gratis (maksimal 1 kendaraan selama 3 bulan). Upgrade ke Paket Pro Personal untuk menambah kendaraan tanpa batas dan mendapatkan pengingat email harian!';
+      }
+
+      selectProPlan(SELECTED_PRO_PLAN || '3M');
+      openModal('modalSubscription');
+    }
+
+    function selectProPlan(planCode) {
+      SELECTED_PRO_PLAN = planCode === '1Y' ? '1Y' : '3M';
+      const card3M = document.getElementById('planCard3M');
+      const card1Y = document.getElementById('planCard1Y');
+      document.getElementById('radioPlan3M').checked = SELECTED_PRO_PLAN === '3M';
+      document.getElementById('radioPlan1Y').checked = SELECTED_PRO_PLAN === '1Y';
+
+      if (SELECTED_PRO_PLAN === '3M') {
+        card3M.className = 'block cursor-pointer rounded-2xl border-2 border-brand-orange bg-orange-50/40 p-3.5 transition';
+        card1Y.className = 'block cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-3.5 transition';
+      } else {
+        card1Y.className = 'block cursor-pointer rounded-2xl border-2 border-brand-orange bg-orange-50/40 p-3.5 transition';
+        card3M.className = 'block cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-3.5 transition';
+      }
+    }
+
+    function confirmPaymentViaWhatsApp() {
+      const u = CURRENT_SESSION.user || {};
+      const sub = CURRENT_SESSION.subscription || u.subscription || {};
+      const pricing = sub.pricing || {};
+      const waNumber = String(pricing.whatsapp_admin || '6287724444591').replace(/[^\d]/g, '');
+
+      const price3M = Number(pricing.harga_pro_3bulan) || 10000;
+      const price1Y = Number(pricing.harga_pro_tahunan) || 50000;
+
+      const paketLabel = SELECTED_PRO_PLAN === '1Y'
+        ? `Paket Pro Personal - 1 Tahun (Rp ${price1Y.toLocaleString('id-ID')})`
+        : `Paket Pro Personal - 3 Bulan (Rp ${price3M.toLocaleString('id-ID')})`;
+
+      const msg =
+        `Halo Admin MotoCare,\n\n` +
+        `Saya ingin mengaktifkan *${paketLabel}*:\n` +
+        `• ID Akun: *${u.id_user || '-'}*\n` +
+        `• Username: *${u.username || '-'}*\n` +
+        `• Email: *${u.email || '-'}*\n\n` +
+        `Mohon info nomor rekening/QRIS untuk pembayaran. Terima kasih!`;
+
+      window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    async function checkActivationStatus() {
+      if (!CURRENT_SESSION.token) return;
+      showLoader(true);
+      try {
+        const res = await callApi('getAppData', { token: CURRENT_SESSION.token });
+        showLoader(false);
+        if (res && res.success) {
+          if (res.subscription) {
+            CURRENT_SESSION.subscription = res.subscription;
+            if (CURRENT_SESSION.user) CURRENT_SESSION.user.subscription = res.subscription;
+          }
+          updateUserHeaderUI();
+
+          if (res.subscriptionBlocked || (res.subscription && res.subscription.is_blocked)) {
+            openSubscriptionModal(true);
+            showToast('Akun belum aktif / masih terkunci. Pastikan pembayaran sudah dikonfirmasi Admin.', 'error');
+          } else {
+            IS_PAYWALL_LOCKED = false;
+            closeModal('modalSubscription');
+            APP_DATA = res.data;
+            renderApp();
+            switchTab('dashboard');
+            showToast('Selamat! Akun Anda telah aktif dan siap digunakan.');
+          }
+        } else {
+          showToast((res && res.error) || 'Gagal memeriksa status akun.', 'error');
+        }
+      } catch (err) {
+        showLoader(false);
+        showToast(err.message, 'error');
+      }
+    }
+
+    function handleLogoutFromPaywall() {
+      IS_PAYWALL_LOCKED = false;
+      closeModal('modalSubscription');
+      handleLogout();
     }
 
     async function restoreSessionOrShowAuth() {
@@ -1327,7 +1605,7 @@
         const res = await callApi('verifySession', { token: parsed.token });
         showLoader(false);
         if (res && res.success) {
-          CURRENT_SESSION = { token: parsed.token, user: res.user };
+          CURRENT_SESSION = { token: parsed.token, user: res.user, subscription: res.subscription || res.user.subscription };
           enterAuthenticatedApp();
         } else {
           clearSessionAndShowAuth();
@@ -1382,14 +1660,14 @@
         showLoader(false);
         btn.disabled = false;
         if (res.success) {
-          CURRENT_SESSION = { token: res.token, user: res.user };
+          CURRENT_SESSION = { token: res.token, user: res.user, subscription: res.subscription || res.user.subscription };
           localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
             token: res.token,
             user: res.user,
             isDemo: IS_LOCAL_DEMO
           }));
           document.getElementById('formRegister').reset();
-          showToast('Pendaftaran berhasil! Selamat datang, ' + res.user.nama_lengkap);
+          showToast('Pendaftaran berhasil! Akun Trial 3 Bulan aktif.');
           enterAuthenticatedApp();
         } else {
           showToast(res.error || 'Pendaftaran gagal.', 'error');
@@ -1418,7 +1696,7 @@
         showLoader(false);
         btn.disabled = false;
         if (res.success) {
-          CURRENT_SESSION = { token: res.token, user: res.user };
+          CURRENT_SESSION = { token: res.token, user: res.user, subscription: res.subscription || res.user.subscription };
           localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
             token: res.token,
             user: res.user,
@@ -1595,6 +1873,15 @@
         const res = await callApi('getAppData', { token: CURRENT_SESSION.token });
         showLoader(false);
         if (res.success) {
+          if (res.subscription) {
+            CURRENT_SESSION.subscription = res.subscription;
+            if (CURRENT_SESSION.user) CURRENT_SESSION.user.subscription = res.subscription;
+            updateUserHeaderUI();
+          }
+          if (res.subscriptionBlocked || (res.subscription && res.subscription.is_blocked)) {
+            openSubscriptionModal(true);
+            return;
+          }
           if (res.data && res.data.owner && CURRENT_SESSION.user && res.data.owner.id_user !== CURRENT_SESSION.user.id_user) {
             clearSessionAndShowAuth('Ketidakcocokan identitas sesi terdeteksi. Silakan masuk ulang.');
             return;
@@ -1939,6 +2226,18 @@
 
     // ==================== CRUD KENDARAAN & ODOMETER ====================
     function openKendaraanModal() {
+      const sub = CURRENT_SESSION.subscription || (CURRENT_SESSION.user && CURRENT_SESSION.user.subscription);
+      if (sub && sub.is_blocked) {
+        openSubscriptionModal(true);
+        return;
+      }
+      const currentUnits = (APP_DATA.kendaraan || []).length;
+      if (sub && sub.max_vehicles > 0 && currentUnits >= sub.max_vehicles) {
+        showToast('Batas Mode Trial maksimal 1 kendaraan.', 'error');
+        openSubscriptionModal(false);
+        return;
+      }
+
       document.getElementById('modalKendaraanTitle').textContent = 'Tambah Kendaraan Baru';
       document.getElementById('formKendaraanModal').reset();
       document.getElementById('modal_k_id').value = '';
@@ -2009,6 +2308,13 @@
           closeModal('modalKendaraan');
           showToast(res.message);
           await loadAllData();
+        } else if (res.subscriptionBlocked) {
+          closeModal('modalKendaraan');
+          openSubscriptionModal(true);
+        } else if (res.limitReached) {
+          closeModal('modalKendaraan');
+          showToast(res.error, 'error');
+          openSubscriptionModal(false);
         } else {
           showToast(res.error || 'Gagal menyimpan data kendaraan.', 'error');
         }
@@ -2282,6 +2588,10 @@
         if (res.success) {
           closeModal('modalMessage');
           showToast(res.message);
+        } else if (res.limitReached) {
+          closeModal('modalMessage');
+          showToast(res.error, 'error');
+          openSubscriptionModal(false);
         } else {
           showToast(res.error, 'error');
         }
