@@ -1890,6 +1890,8 @@
       document.getElementById('modalKendaraanTitle').textContent = 'Tambah Kendaraan Baru';
       document.getElementById('formKendaraanModal').reset();
       document.getElementById('modal_k_id').value = '';
+      document.getElementById('modal_k_jenis').value = 'Motor';
+      document.getElementById('modal_k_tahun').value = new Date().getFullYear();
       openModal('modalKendaraan');
     }
 
@@ -1900,7 +1902,7 @@
       document.getElementById('modal_k_id').value = k.id_kendaraan;
       document.getElementById('modal_k_nopol').value = k.no_polisi;
       document.getElementById('modal_k_nama').value = k.nama_kendaraan;
-      document.getElementById('modal_k_jenis').value = k.jenis;
+      document.getElementById('modal_k_jenis').value = k.jenis || 'Motor';
       document.getElementById('modal_k_tahun').value = k.tahun || '';
       document.getElementById('modal_k_odo').value = k.odometer_saat_ini;
       document.getElementById('modal_k_catatan').value = k.catatan || '';
@@ -1909,6 +1911,24 @@
 
     async function handleSaveKendaraanModal(e) {
       e.preventDefault();
+      if (!CURRENT_SESSION.token) {
+        showToast('Sesi berakhir. Silakan login kembali.', 'error');
+        return;
+      }
+
+      const noPolisi = document.getElementById('modal_k_nopol').value.trim().toUpperCase();
+      const namaKendaraan = document.getElementById('modal_k_nama').value.trim();
+      const jenis = document.getElementById('modal_k_jenis').value || 'Motor';
+      const tahunVal = parseInt(document.getElementById('modal_k_tahun').value, 10) || new Date().getFullYear();
+      const odoRaw = String(document.getElementById('modal_k_odo').value || '0').replace(/[^\d]/g, '');
+      const odometerVal = Math.max(0, parseInt(odoRaw, 10) || 0);
+      const catatan = document.getElementById('modal_k_catatan').value.trim();
+
+      if (!noPolisi || !namaKendaraan) {
+        showToast('Nomor Polisi dan Merk/Model wajib diisi.', 'error');
+        return;
+      }
+
       const btn = document.getElementById('btnSaveKendaraanModal');
       btn.disabled = true;
       showLoader(true);
@@ -1918,12 +1938,12 @@
           token: CURRENT_SESSION.token,
           payload: {
             id_kendaraan: document.getElementById('modal_k_id').value,
-            no_polisi: document.getElementById('modal_k_nopol').value,
-            nama_kendaraan: document.getElementById('modal_k_nama').value,
-            jenis: document.getElementById('modal_k_jenis').value,
-            tahun: document.getElementById('modal_k_tahun').value,
-            odometer_saat_ini: document.getElementById('modal_k_odo').value,
-            catatan: document.getElementById('modal_k_catatan').value
+            no_polisi: noPolisi,
+            nama_kendaraan: namaKendaraan,
+            jenis: jenis,
+            tahun: tahunVal,
+            odometer_saat_ini: odometerVal,
+            catatan: catatan
           }
         });
         showLoader(false);
@@ -1931,9 +1951,9 @@
         if (res.success) {
           closeModal('modalKendaraan');
           showToast(res.message);
-          loadAllData();
+          await loadAllData();
         } else {
-          showToast(res.error, 'error');
+          showToast(res.error || 'Gagal menyimpan data kendaraan.', 'error');
         }
       } catch (err) {
         showLoader(false);
